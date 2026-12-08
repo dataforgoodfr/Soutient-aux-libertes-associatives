@@ -1,0 +1,13 @@
+{
+  "name": "soutient-aux-libertes-associatives",
+  "private": true,
+  "description": "Site Soutien aux libertés associatives (Bedrock, ACF Pro, Timber, Tailwind CSS)",
+  "scripts": {
+    "build:css": "tailwindcss -i ./web/app/themes/libertes-associatives/assets/css/src/theme.css -o ./web/app/themes/libertes-associatives/assets/css/theme.css --minify",
+    "watch:css": "tailwindcss -i ./web/app/themes/libertes-associatives/assets/css/src/theme.css -o ./web/app/themes/libertes-associatives/assets/css/theme.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

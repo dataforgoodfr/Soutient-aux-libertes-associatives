@@ -25,6 +25,9 @@ web/.htaccess
 /vendor
 auth.json
 
+# NPM
+/node_modules
+
 # PHPUnit/Pest
 phpunit.xml
 .phpunit.result.cache

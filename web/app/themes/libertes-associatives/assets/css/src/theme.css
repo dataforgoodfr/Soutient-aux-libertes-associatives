@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/*
+ * Libertés associatives — style guide (Theming / Typography)
+ *
+ * TYPO PROVISOIRE : la police définitive n'est pas encore choisie.
+ * En attendant, on utilise la pile système. Quand la typo sera arrêtée :
+ * déclarer les @font-face ici (fichiers dans assets/fonts/) et remplacer
+ * la première valeur de --font-sans ci-dessous.
+ */
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  --color-text: #141414;
+  --color-background: #ebeef4;
+  --color-banner-from: #01b095;
+  --color-banner-to: #1c90d3;
+
+  /* Headings — base 16px (1rem), échelle 1.250 (Major Third), graisse ExtraBold */
+  --text-h1: 2.5rem;                  /* 40px */
+  --text-h1--line-height: 3rem;       /* 48px */
+  --text-h2: 2rem;                    /* 32px */
+  --text-h2--line-height: 2.5rem;     /* 40px */
+  --text-h3: 1.5rem;                  /* 24px */
+  --text-h3--line-height: 2rem;       /* 32px */
+  --text-h4: 1.25rem;                 /* 18px */
+  --text-h4--line-height: 1.5rem;     /* 24px */
+  --text-h5: 1rem;                    /* 16px */
+  --text-h5--line-height: 1.25rem;    /* 20px */
+  --text-h6: 0.75rem;                 /* 12px */
+  --text-h6--line-height: 1rem;       /* 16px */
+
+  /* Text — base 16px (1rem), échelle 1.125 (Major Second) */
+  --text-xxs: 0.625rem;               /* 10px */
+  --text-xxs--line-height: 0.75rem;   /* 12px */
+  --text-xs: 0.75rem;                 /* 12px */
+  --text-xs--line-height: 0.875rem;   /* 14px */
+  --text-sm: 0.875rem;                /* 14px */
+  --text-sm--line-height: 1rem;       /* 16px */
+  --text-md: 1rem;                    /* 16px */
+  --text-md--line-height: 1.125rem;   /* 18px */
+  --text-lg: 1.125rem;                /* 18px */
+  --text-lg--line-height: 1.25rem;    /* 20px */
+  --text-xl: 1.25rem;                 /* 20px */
+  --text-xl--line-height: 1.5rem;     /* 24px */
+}
+
+@layer base {
+  body {
+    @apply text-md text-text bg-background;
+  }
+}
+
+@utility type-h1 { @apply text-h1 font-extrabold; }
+@utility type-h2 { @apply text-h2 font-extrabold; }
+@utility type-h3 { @apply text-h3 font-extrabold; }
+@utility type-h4 { @apply text-h4 font-extrabold; }
+@utility type-h5 { @apply text-h5 font-extrabold; }
+@utility type-h6 { @apply text-h6 font-extrabold; }
