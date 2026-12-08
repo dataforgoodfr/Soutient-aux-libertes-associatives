@@ -59,6 +59,56 @@
   --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif;
   --font-heading: "Lexend", ui-sans-serif, system-ui, sans-serif;
 
+  --color-*: initial;
+
+  --color-neutral-600: #363636;
+  --color-neutral-500: #767676;
+  --color-neutral-400: #c4c4c4;
+  --color-neutral-300: #e5e5e5;
+  --color-neutral-200: #f3f3f3;
+  --color-neutral-100: #ffffff;
+
+  --color-tint-600: #14171f;
+  --color-tint-500: #4c5774;
+  --color-tint-400: #6a7590;
+  --color-tint-300: #8791ab;
+  --color-tint-200: #aeb6cb;
+  --color-tint-100: #ebeef4;
+
+  --color-main-600: #1d1745;
+  --color-main-500: #271d67;
+  --color-main-400: #36288f;
+  --color-main-300: #4836bf;
+  --color-main-200: #e9e6f9;
+
+  --color-second-600: #46ce8a;
+  --color-second-500: #75deaa;
+  --color-second-400: #99eac2;
+  --color-second-300: #b9f4d6;
+
+  --color-success-600: #036a5c;
+  --color-success-500: #048b79;
+  --color-success-400: #04a993;
+  --color-success-300: #d9f2f0;
+
+  --color-info-600: #0b4f8e;
+  --color-info-500: #0e6abe;
+  --color-info-400: #117fe4;
+  --color-info-300: #cfe6fb;
+
+  --color-warning-600: #7a4006;
+  --color-warning-500: #c2660a;
+  --color-warning-400: #e97a0c;
+  --color-warning-300: #fff9e6;
+
+  --color-alert-600: #a70000;
+  --color-alert-500: #d10000;
+  --color-alert-400: #eb0000;
+  --color-alert-300: #ffe2e0;
+
+  --color-neon-pink: #ff45a9;
+  --color-neon-violet: #7b61ff;
+
   --color-text: #141414;
   --color-background: #ebeef4;
   --color-banner-from: #01b095;

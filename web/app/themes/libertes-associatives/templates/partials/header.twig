@@ -1,0 +1,24 @@
+<header class="border-b border-neutral-300 bg-neutral-100">
+  <div class="mx-auto flex max-w-360 flex-wrap items-center gap-x-12 gap-y-4 px-6 py-4 lg:px-12">
+    <a href="{{ site.url }}" class="shrink-0" rel="home">
+      <img src="{{ theme.link }}/assets/images/logo-mark.svg" alt="{{ site.name }} – accueil" width="56" height="55" class="h-14 w-auto">
+    </a>
+
+    {% if primary_menu %}
+      <nav aria-label="Menu principal" class="flex-1">
+        <ul class="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 font-heading text-sm">
+          {% for item in primary_menu.items %}
+            <li>
+              <a href="{{ item.link }}"
+                 class="py-2 hover:underline hover:underline-offset-4"
+                 {%- if item.current %} aria-current="page"{% endif %}
+                 {%- if item.is_target_blank %} target="_blank" rel="noopener"{% endif %}>
+                {{ item.title }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endif %}
+  </div>
+</header>
