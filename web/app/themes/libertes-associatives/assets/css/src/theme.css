@@ -155,3 +155,7 @@
 @utility type-h4 { @apply font-heading text-h4 font-extrabold; }
 @utility type-h5 { @apply font-heading text-h5 font-extrabold; }
 @utility type-h6 { @apply font-heading text-h6 font-extrabold; }
+
+@utility container {
+  @apply mx-auto px-5 md:px-12;
+}
