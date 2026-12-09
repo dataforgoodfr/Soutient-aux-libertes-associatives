@@ -40,3 +40,9 @@ wp-cli.local.yml
 web/app/languages/
 
 .DS_Store
+
+# CSS compilé (npm run build:css)
+web/app/themes/libertes-associatives/assets/css/theme.css
+
+# twig-cs-fixer
+.twig-cs-fixer.cache
