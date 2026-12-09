@@ -11,7 +11,7 @@ RUN composer dump-autoload --no-dev --optimize --classmap-authoritative
 FROM node:24-alpine AS assets
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci --no-audit --no-fund
+RUN npm ci --no-audit --no-fund --ignore-scripts
 COPY web/app/themes/libertes-associatives web/app/themes/libertes-associatives
 RUN npm run build:css
 

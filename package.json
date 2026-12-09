@@ -6,12 +6,20 @@
     "build:css": "tailwindcss -i ./web/app/themes/libertes-associatives/assets/css/src/theme.css -o ./web/app/themes/libertes-associatives/assets/css/theme.css --minify",
     "watch:css": "tailwindcss -i ./web/app/themes/libertes-associatives/assets/css/src/theme.css -o ./web/app/themes/libertes-associatives/assets/css/theme.css --watch",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "prepare": "husky"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
     "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.5"
+  },
+  "lint-staged": {
+    "*": "prettier --write --ignore-unknown",
+    "*.php": "vendor/bin/pint",
+    "*.twig": "vendor/bin/twig-cs-fixer fix"
   }
 }
