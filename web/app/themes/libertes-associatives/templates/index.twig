@@ -5,9 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {{ function('wp_head') }}
 </head>
-<body class="{{ body_class }} bg-neutral-100 min-h-screen">
+<body class="{{ body_class }} bg-neutral-100 flex min-h-[calc(100dvh-var(--wp-admin--admin-bar--height,0px))] flex-col">
   {{ function('wp_body_open') }}
   {% include 'partials/header.twig' %}
+  <main id="contenu" class="grow">
+    {% block content %}{% endblock %}
+  </main>
+  {% include 'partials/footer.twig' %}
   {{ function('wp_footer') }}
 </body>
 </html>

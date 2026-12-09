@@ -19,11 +19,30 @@ add_action('after_setup_theme', function () {
 
     register_nav_menus([
         'primary' => 'Menu principal',
+        'footer_first' => 'Pied de page – colonne 1',
+        'footer_second' => 'Pied de page – colonne 2',
+    ]);
+});
+
+add_action('acf/init', function () {
+    acf_add_options_page([
+        'page_title' => 'Réglages du site',
+        'menu_title' => 'Réglages du site',
+        'menu_slug'  => 'reglages-du-site',
+        'capability' => 'edit_theme_options',
+        'icon_url'   => 'dashicons-admin-generic',
+        'position'   => 59,
+        'redirect'   => false,
     ]);
 });
 
 add_filter('timber/context', function (array $context) {
     $context['primary_menu'] = Timber::get_menu('primary');
+    $context['footer_menus'] = array_filter([
+        Timber::get_menu('footer_first'),
+        Timber::get_menu('footer_second'),
+    ]);
+    $context['options'] = function_exists('get_fields') ? (get_fields('option') ?: []) : [];
 
     return $context;
 });
