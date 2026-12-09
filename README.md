@@ -35,6 +35,7 @@ JSON
 # 3. Démarrage
 ddev start
 ddev composer install
+ddev npm ci && ddev npm run build:css
 ddev wp core install --url="$(ddev exec 'echo $DDEV_PRIMARY_URL')" \
   --title="Soutien aux libertés associatives" \
   --admin_user=admin --admin_password=admin --admin_email=admin@example.test --skip-email
@@ -57,9 +58,25 @@ web/wp/                  Cœur WordPress (non versionné)
 
 ## Commandes utiles
 
-| Commande | Rôle |
-|---|---|
+| Commande                                 | Rôle                               |
+| ---------------------------------------- | ---------------------------------- |
 | `ddev composer require wp-plugin/<slug>` | Ajouter un plugin de wordpress.org |
-| `ddev wp ...` | WP-CLI |
-| `ddev composer lint` | Vérifier le style PHP (Pint) |
-| `ddev composer test` | Tests (Pest) |
+| `ddev wp ...`                            | WP-CLI                             |
+| `ddev composer lint`                     | Vérifier le style PHP (Pint)       |
+| `ddev composer test`                     | Tests (Pest)                       |
+| `ddev composer lint:twig`                | Vérifier le style Twig             |
+| `ddev npm run format:check`              | Vérifier le format (Prettier)      |
+| `ddev npm run watch:css`                 | Compiler le CSS en continu         |
+
+Les commandes `lint`, `lint:twig` et `format:check` ont chacune une variante qui corrige : `lint:fix`, `lint:twig:fix`, `format`.
+
+Le CSS compilé (`assets/css/theme.css`) n'est pas versionné : il est produit par `npm run build:css`.
+
+## Intégration continue
+
+Chaque pull request et chaque push sur `main` lancent `.github/workflows/ci.yml` :
+
+- `lint-php` : Pint et twig-cs-fixer ;
+- `lint-front` : Prettier et compilation du CSS ;
+- `test` : `composer validate` et Pest. Ce job installe ACF Pro avec le secret `COMPOSER_AUTH` (contenu de `auth.json`) ; il est sauté sur les pull requests venant d'un fork, qui n'ont pas accès aux secrets ;
+- `docker-build` : construction de l'image de production, sans publication.

@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint-php:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+      - name: Install Pint and twig-cs-fixer
+        run: |
+          version() { jq -r --arg name "$1" '.["packages-dev"][] | select(.name == $name) | .version' composer.lock; }
+          composer global require --no-interaction --no-progress \
+            "laravel/pint:$(version laravel/pint)" \
+            "vincentlanglet/twig-cs-fixer:$(version vincentlanglet/twig-cs-fixer)"
+          composer global config bin-dir --absolute >> "$GITHUB_PATH"
+      - run: pint --test
+      - run: twig-cs-fixer lint web/app/themes/libertes-associatives/templates
+
+  lint-front:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run build:css
+
+  test:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+      - run: composer validate
+      - uses: ramsey/composer-install@v3
+      - run: composer test
+
+  docker-build:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          secrets: |
+            composer_auth=${{ secrets.COMPOSER_AUTH }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
