@@ -7,6 +7,8 @@
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
     --spacing: 0.25rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: 0.875rem;
     --text-sm: 0.875rem;
     --text-sm--line-height: 1rem;
     --text-lg: 1.125rem;
@@ -232,9 +234,6 @@
   .min-h-\[calc\(100dvh-var\(--wp-admin--admin-bar--height\,0px\)\)\] {
     min-height: calc(100dvh - var(--wp-admin--admin-bar--height,0px));
   }
-  .min-h-screen {
-    min-height: 100vh;
-  }
   .w-50 {
     width: calc(var(--spacing) * 50);
   }
@@ -318,20 +317,14 @@
   .py-2 {
     padding-block: calc(var(--spacing) * 2);
   }
-  .py-5 {
-    padding-block: calc(var(--spacing) * 5);
-  }
   .py-16 {
     padding-block: calc(var(--spacing) * 16);
   }
+  .pt-6 {
+    padding-top: calc(var(--spacing) * 6);
+  }
   .pt-8 {
     padding-top: calc(var(--spacing) * 8);
-  }
-  .pt-16 {
-    padding-top: calc(var(--spacing) * 16);
-  }
-  .pb-16 {
-    padding-bottom: calc(var(--spacing) * 16);
   }
   .font-heading {
     font-family: var(--font-heading);
@@ -347,6 +340,10 @@
   .text-sm\/5 {
     font-size: var(--text-sm);
     line-height: calc(var(--spacing) * 5);
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
   }
   .font-bold {
     --tw-font-weight: var(--font-weight-bold);
