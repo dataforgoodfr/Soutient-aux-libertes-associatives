@@ -6,11 +6,11 @@
 
     {% if primary_menu %}
       <nav aria-label="Menu principal" class="flex-1">
-        <ul class="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 font-heading text-sm">
+        <ul class="flex flex-wrap items-center justify-center gap-1 font-heading text-sm/5 text-tint-600">
           {% for item in primary_menu.items %}
             <li>
               <a href="{{ item.link }}"
-                 class="py-2 hover:underline hover:underline-offset-4"
+                 class="block px-3 py-2 hover:bg-background-default-hover focus:bg-background-default-hover active:bg-background-default-hover"
                  {%- if item.current %} aria-current="page"{% endif %}
                  {%- if item.is_target_blank %} target="_blank" rel="noopener"{% endif %}>
                 {{ item.title }}
