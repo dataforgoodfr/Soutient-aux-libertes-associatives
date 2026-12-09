@@ -12,7 +12,7 @@
           <img src="{{ theme.link }}/assets/images/logo.svg" alt="{{ site.name }} – accueil" width="200" height="115" class="h-auto w-50">
         </a>
         {% if options.address %}
-          <address class="mt-4 max-w-40 text-sm text-tint-500 not-italic">{{ options.address|e|nl2br }}</address>
+          <address class="mt-4 max-w-40 text-xs text-tint-500 not-italic">{{ options.address|e|nl2br }}</address>
         {% endif %}
       </div>
 
@@ -20,14 +20,19 @@
         <div class="flex flex-wrap gap-x-6 gap-y-10">
           {% for menu in footer_menus %}
             <nav aria-labelledby="footer-menu-{{ loop.index }}" class="sm:w-40">
-              <h2 id="footer-menu-{{ loop.index }}" class="font-heading text-lg font-bold">{{ menu.title }}</h2>
+              <h2 id="footer-menu-{{ loop.index }}" class="font-heading text-lg font-bold text-tint-600">{{ menu.title }}</h2>
               <ul class="mt-4 flex flex-col gap-3 text-sm/5 text-main-300">
                 {% for item in menu.items %}
                   <li>
-                    <a href="{{ item.link }}"
-                       class="hover:underline focus:underline"
-                       {%- if item.current %} aria-current="page"{% endif %}
-                       {%- if item.is_target_blank %} target="_blank" rel="noopener"{% endif %}>
+                    <a
+                      href="{{ item.link }}"
+                      class="hover:underline focus:underline"
+                      {%- if item.current %}
+                      aria-current="page"{% endif %}
+                      {%- if item.is_target_blank %}
+                      target="_blank"
+                      rel="noopener"{% endif %}
+                    >
                       {{ item.title }}
                     </a>
                   </li>
@@ -39,7 +44,7 @@
       {% endif %}
     </div>
 
-    <div class="mt-6 flex flex-wrap items-center justify-between gap-6 border-t border-tint-300 pt-8">
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-6 border-t border-tint-300 pt-6">
       {% if options.legal_page %}
         <a href="{{ options.legal_page }}" class="text-sm text-main-300 hover:underline focus:underline">Mentions légales</a>
       {% endif %}

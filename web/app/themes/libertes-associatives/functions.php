@@ -52,7 +52,7 @@ add_action('wp_enqueue_scripts', function () {
         'libertes-associatives',
         get_template_directory_uri() . '/assets/css/theme.css',
         [],
-        wp_get_theme()->get('Version'),
+        filemtime(get_template_directory() . '/assets/css/theme.css'),
     );
 });
 
