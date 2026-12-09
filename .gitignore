@@ -38,3 +38,5 @@ wp-cli.local.yml
 
 # Traductions installées via WP-CLI (wp language core install fr_FR)
 web/app/languages/
+
+.DS_Store
