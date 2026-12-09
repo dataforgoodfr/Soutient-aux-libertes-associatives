@@ -1,0 +1,25 @@
+<a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-neutral-100 focus:px-4 focus:py-2 focus:text-main-400">Aller au contenu</a>
+<header class="border-b border-neutral-300 bg-neutral-100">
+  <div class="container flex flex-wrap items-center gap-x-12 gap-y-4 py-2 lg:pt-6">
+    <a href="{{ site.url }}" class="shrink-0" rel="home">
+      <img src="{{ theme.link }}/assets/images/logo-mark.svg" alt="{{ site.name }} – accueil" width="56" height="55" class="h-14 w-auto">
+    </a>
+
+    {% if primary_menu %}
+      <nav aria-label="Menu principal" class="flex-1">
+        <ul class="flex flex-wrap items-center justify-center gap-1 font-heading text-sm/5 text-tint-600">
+          {% for item in primary_menu.items %}
+            <li>
+              <a href="{{ item.link }}"
+                 class="block px-3 py-2 hover:bg-background-default-hover focus:bg-background-default-hover active:bg-background-default-hover"
+                 {%- if item.current %} aria-current="page"{% endif %}
+                 {%- if item.is_target_blank %} target="_blank" rel="noopener"{% endif %}>
+                {{ item.title }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endif %}
+  </div>
+</header>

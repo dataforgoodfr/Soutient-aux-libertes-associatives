@@ -1,0 +1,65 @@
+{% set socials = [
+  { url: options.x_url, icon: 'twitter', label: 'X (Twitter)' },
+  { url: options.youtube_url, icon: 'youtube', label: 'YouTube' },
+  { url: options.instagram_url, icon: 'instagram', label: 'Instagram' },
+]|filter(social => social.url) %}
+
+<footer class="bg-main-200">
+  <div class="container py-16">
+    <div class="flex flex-col gap-10 lg:flex-row lg:justify-between">
+      <div>
+        <a href="{{ site.url }}" class="inline-block" rel="home">
+          <img src="{{ theme.link }}/assets/images/logo.svg" alt="{{ site.name }} – accueil" width="200" height="115" class="h-auto w-50">
+        </a>
+        {% if options.address %}
+          <address class="mt-4 max-w-40 text-xs text-tint-500 not-italic">{{ options.address|e|nl2br }}</address>
+        {% endif %}
+      </div>
+
+      {% if footer_menus %}
+        <div class="flex flex-wrap gap-x-6 gap-y-10">
+          {% for menu in footer_menus %}
+            <nav aria-labelledby="footer-menu-{{ loop.index }}" class="sm:w-40">
+              <h2 id="footer-menu-{{ loop.index }}" class="font-heading text-lg font-bold text-tint-600">{{ menu.title }}</h2>
+              <ul class="mt-4 flex flex-col gap-3 text-sm/5 text-main-300">
+                {% for item in menu.items %}
+                  <li>
+                    <a
+                      href="{{ item.link }}"
+                      class="hover:underline focus:underline"
+                      {%- if item.current %}
+                      aria-current="page"{% endif %}
+                      {%- if item.is_target_blank %}
+                      target="_blank"
+                      rel="noopener"{% endif %}
+                    >
+                      {{ item.title }}
+                    </a>
+                  </li>
+                {% endfor %}
+              </ul>
+            </nav>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-6 border-t border-tint-300 pt-6">
+      {% if options.legal_page %}
+        <a href="{{ options.legal_page }}" class="text-sm text-main-300 hover:underline focus:underline">Mentions légales</a>
+      {% endif %}
+
+      {% if socials %}
+        <ul class="ml-auto flex items-center gap-6 text-tint-500">
+          {% for social in socials %}
+            <li>
+              <a href="{{ social.url }}" class="block hover:text-main-300 focus:text-main-300" target="_blank" rel="noopener">
+                {% include 'components/icon.twig' with { name: social.icon, label: social.label ~ ' (nouvel onglet)', class: 'size-6' } only %}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+  </div>
+</footer>

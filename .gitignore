@@ -25,6 +25,9 @@ web/.htaccess
 /vendor
 auth.json
 
+# NPM
+/node_modules
+
 # PHPUnit/Pest
 phpunit.xml
 .phpunit.result.cache
@@ -35,3 +38,8 @@ wp-cli.local.yml
 
 # Traductions installées via WP-CLI (wp language core install fr_FR)
 web/app/languages/
+
+.DS_Store
+
+# twig-cs-fixer
+.twig-cs-fixer.cache
