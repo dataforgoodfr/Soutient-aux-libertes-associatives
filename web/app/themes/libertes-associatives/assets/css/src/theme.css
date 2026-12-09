@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-/* Libertés associatives — style guide (Theming / Typography) */
 @font-face {
   font-family: "Lexend";
   font-style: normal;
@@ -115,21 +114,19 @@
   --color-banner-from: #01b095;
   --color-banner-to: #1c90d3;
 
-  /* Headings — base 16px (1rem), échelle 1.250 (Major Third), graisse ExtraBold */
   --text-h1: 2.5rem;                  /* 40px */
   --text-h1--line-height: 3rem;       /* 48px */
   --text-h2: 2rem;                    /* 32px */
   --text-h2--line-height: 2.5rem;     /* 40px */
   --text-h3: 1.5rem;                  /* 24px */
   --text-h3--line-height: 2rem;       /* 32px */
-  --text-h4: 1.25rem;                 /* 18px */
+  --text-h4: 1.25rem;                 /* 20px */
   --text-h4--line-height: 1.5rem;     /* 24px */
   --text-h5: 1rem;                    /* 16px */
   --text-h5--line-height: 1.25rem;    /* 20px */
   --text-h6: 0.75rem;                 /* 12px */
   --text-h6--line-height: 1rem;       /* 16px */
 
-  /* Text — base 16px (1rem), échelle 1.125 (Major Second) */
   --text-xxs: 0.625rem;               /* 10px */
   --text-xxs--line-height: 0.75rem;   /* 12px */
   --text-xs: 0.75rem;                 /* 12px */
