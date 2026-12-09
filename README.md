@@ -57,9 +57,9 @@ web/wp/                  Cœur WordPress (non versionné)
 
 ## Commandes utiles
 
-| Commande | Rôle |
-|---|---|
+| Commande                                 | Rôle                               |
+| ---------------------------------------- | ---------------------------------- |
 | `ddev composer require wp-plugin/<slug>` | Ajouter un plugin de wordpress.org |
-| `ddev wp ...` | WP-CLI |
-| `ddev composer lint` | Vérifier le style PHP (Pint) |
-| `ddev composer test` | Tests (Pest) |
+| `ddev wp ...`                            | WP-CLI                             |
+| `ddev composer lint`                     | Vérifier le style PHP (Pint)       |
+| `ddev composer test`                     | Tests (Pest)                       |

@@ -7,11 +7,11 @@
 </head>
 <body class="{{ body_class }} bg-neutral-100 flex min-h-[calc(100dvh-var(--wp-admin--admin-bar--height,0px))] flex-col">
   {{ function('wp_body_open') }}
-  {% include 'partials/header.twig' %}
+  {{ include('partials/header.twig') }}
   <main id="contenu" class="grow">
     {% block content %}{% endblock %}
   </main>
-  {% include 'partials/footer.twig' %}
+  {{ include('partials/footer.twig') }}
   {{ function('wp_footer') }}
 </body>
 </html>
