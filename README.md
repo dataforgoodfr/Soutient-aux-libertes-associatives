@@ -78,5 +78,7 @@ Chaque pull request et chaque push sur `main` lancent `.github/workflows/ci.yml`
 
 - `lint-php` : Pint et twig-cs-fixer ;
 - `lint-front` : Prettier et compilation du CSS ;
-- `test` : `composer validate` et Pest. Ce job installe ACF Pro avec le secret `COMPOSER_AUTH` (contenu de `auth.json`) ; il est sauté sur les pull requests venant d'un fork, qui n'ont pas accès aux secrets ;
+- `test` : `composer validate` et Pest ;
 - `docker-build` : construction de l'image de production, sans publication.
+
+La CI n'a pas de licence ACF Pro : les deux derniers jobs retirent ACF avant `composer install` (`--build-arg WITHOUT_ACF=1` pour Docker). L'image de production se construit avec la licence : `docker build --secret id=composer_auth,src=auth.json .`.

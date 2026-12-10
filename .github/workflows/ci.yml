@@ -44,10 +44,7 @@ jobs:
       - run: npm run build:css
 
   test:
-    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    env:
-      COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
     steps:
       - uses: actions/checkout@v5
       - uses: shivammathur/setup-php@v2
@@ -55,11 +52,13 @@ jobs:
           php-version: "8.3"
           coverage: none
       - run: composer validate
+      - run: |
+          composer config --unset repositories.acf
+          composer remove wpengine/advanced-custom-fields-pro --no-install --no-interaction
       - uses: ramsey/composer-install@v3
       - run: composer test
 
   docker-build:
-    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -68,7 +67,6 @@ jobs:
         with:
           context: .
           push: false
-          secrets: |
-            composer_auth=${{ secrets.COMPOSER_AUTH }}
+          build-args: WITHOUT_ACF=1
           cache-from: type=gha
           cache-to: type=gha,mode=max

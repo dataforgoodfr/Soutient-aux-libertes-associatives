@@ -2,7 +2,12 @@
 
 FROM serversideup/php:8.3-cli AS vendor
 WORKDIR /var/www/html
+ARG WITHOUT_ACF=
 COPY --chown=www-data:www-data composer.json composer.lock ./
+RUN if [ -n "$WITHOUT_ACF" ]; then \
+      composer config --unset repositories.acf \
+      && composer remove wpengine/advanced-custom-fields-pro --no-install --no-interaction; \
+    fi
 RUN --mount=type=secret,id=composer_auth,env=COMPOSER_AUTH,uid=33 \
     composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-interaction --no-progress
 COPY --chown=www-data:www-data . .
