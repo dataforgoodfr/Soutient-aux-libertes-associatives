@@ -1,0 +1,10 @@
+{% if posts|length %}
+  <ul>
+    {% for resource in posts %}
+      {% include 'resources/card.twig' %}
+    {% endfor %}
+  </ul>
+  {% include 'partials/pagination.twig' with { pagination: posts.pagination } only %}
+{% else %}
+  <p>{{ empty_message|default('Aucune ressource pour le moment.') }}</p>
+{% endif %}

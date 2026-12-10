@@ -1,0 +1,17 @@
+{% extends 'index.twig' %}
+
+{% block content %}
+  <section class="container py-12">
+    <h1 class="type-h1">{{ title|striptags }}</h1>
+    {% if posts|length %}
+      <ul>
+        {% for item in posts %}
+          {% include 'posts/card.twig' %}
+        {% endfor %}
+      </ul>
+      {% include 'partials/pagination.twig' with { pagination: posts.pagination } only %}
+    {% else %}
+      <p>Aucun contenu pour le moment.</p>
+    {% endif %}
+  </section>
+{% endblock %}

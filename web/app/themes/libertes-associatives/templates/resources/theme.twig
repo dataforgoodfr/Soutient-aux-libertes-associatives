@@ -1,0 +1,18 @@
+{% extends 'index.twig' %}
+
+{% set image = get_image(term.meta('image')) %}
+
+{% block content %}
+  <section class="container py-12">
+    <header class="flex flex-col gap-6 md:flex-row">
+      {% if image %}
+        <img src="{{ image.src('large') }}" alt="{{ image.alt }}" width="{{ image.width }}" height="{{ image.height }}" class="w-full rounded-lg object-cover md:w-2/5">
+      {% endif %}
+      <div>
+        <h1 class="type-h1">{{ term.name }}</h1>
+        {{ term.description|wpautop }}
+      </div>
+    </header>
+    {% include 'resources/list.twig' %}
+  </section>
+{% endblock %}

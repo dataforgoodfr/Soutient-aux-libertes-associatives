@@ -1,0 +1,10 @@
+{% extends 'index.twig' %}
+
+{% block content %}
+  <section class="container py-12">
+    <h1 class="type-h1">
+      {% if search_query %}Résultats pour « {{ search_query }} »{% else %}Recherche{% endif %}
+    </h1>
+    {% include 'resources/list.twig' with { empty_message: 'Aucune ressource ne correspond à votre recherche.' } %}
+  </section>
+{% endblock %}

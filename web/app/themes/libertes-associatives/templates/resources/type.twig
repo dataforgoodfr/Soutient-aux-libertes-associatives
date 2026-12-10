@@ -1,0 +1,14 @@
+{% extends 'index.twig' %}
+
+{% block content %}
+  <section class="container py-12">
+    <header>
+      <h1 class="type-h1 flex items-center gap-3">
+        {% if term.meta('icon') %}{% include 'components/icon.twig' with { name: term.meta('icon'), class: 'size-8' } only %}{% endif %}
+        {{ term.name }}
+      </h1>
+      {{ term.description|wpautop }}
+    </header>
+    {% include 'resources/list.twig' %}
+  </section>
+{% endblock %}

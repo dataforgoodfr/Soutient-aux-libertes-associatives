@@ -1,0 +1,3 @@
+{% for section in sections %}
+  {% include 'flexible/' ~ section.acf_fc_layout ~ '.twig' ignore missing with { section } only %}
+{% endfor %}

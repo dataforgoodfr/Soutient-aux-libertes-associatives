@@ -1,0 +1,15 @@
+{% set type = resource.terms('resource_type')|first %}
+{% set theme = resource.terms('resource_theme')|first %}
+
+<li>
+  <article>
+    <h2 class="type-h4"><a href="{{ resource.link }}">{{ resource.title }}</a></h2>
+    {% if type %}
+      <p class="flex items-center gap-2">
+        {% if type.meta('icon') %}{% include 'components/icon.twig' with { name: type.meta('icon'), class: 'size-5' } only %}{% endif %}
+        {{ type.name }}
+      </p>
+    {% endif %}
+    {% if theme %}<p>{{ theme.name }}</p>{% endif %}
+  </article>
+</li>

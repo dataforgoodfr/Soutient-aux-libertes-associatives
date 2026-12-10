@@ -1,0 +1,22 @@
+{% extends 'index.twig' %}
+
+{% set type = post.terms('resource_type')|first %}
+{% set theme = post.terms('resource_theme')|first %}
+
+{% block content %}
+  <article class="container py-12">
+    <h1 class="type-h1">{{ post.title }}</h1>
+    {% if type or theme %}
+      <ul>
+        {% if type %}
+          <li class="flex items-center gap-2">
+            {% if type.meta('icon') %}{% include 'components/icon.twig' with { name: type.meta('icon'), class: 'size-5' } only %}{% endif %}
+            {{ type.name }}
+          </li>
+        {% endif %}
+        {% if theme %}<li>{{ theme.name }}</li>{% endif %}
+      </ul>
+    {% endif %}
+    {% include 'flexible/sections.twig' with { sections: post.meta('page') } only %}
+  </article>
+{% endblock %}
