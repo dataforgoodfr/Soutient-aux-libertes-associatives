@@ -14,6 +14,7 @@
     --text-lg: 1.125rem;
     --text-lg--line-height: 1.25rem;
     --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
     --font-heading: "Lexend", ui-sans-serif, system-ui, sans-serif;
@@ -28,6 +29,8 @@
     --color-text: #141414;
     --color-background: #ebeef4;
     --color-background-default-hover: #f8f9fa;
+    --text-h1: 2.5rem;
+    --text-h1--line-height: 3rem;
     --text-md: 1rem;
     --text-md--line-height: 1.125rem;
   }
@@ -329,11 +332,21 @@
   .py-2 {
     padding-block: calc(var(--spacing) * 2);
   }
+  .py-12 {
+    padding-block: calc(var(--spacing) * 12);
+  }
   .py-16 {
     padding-block: calc(var(--spacing) * 16);
   }
   .pt-6 {
     padding-top: calc(var(--spacing) * 6);
+  }
+  .type-h1 {
+    font-family: var(--font-heading);
+    font-size: var(--text-h1);
+    line-height: var(--tw-leading, var(--text-h1--line-height));
+    --tw-font-weight: var(--font-weight-extrabold);
+    font-weight: var(--font-weight-extrabold);
   }
   .font-heading {
     font-family: var(--font-heading);
