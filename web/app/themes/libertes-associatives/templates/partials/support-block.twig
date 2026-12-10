@@ -1,0 +1,22 @@
+{% set support = options.support_block ?? null %}
+
+{% if support.title ?? false %}
+  <section aria-labelledby="support-block-title" class="bg-neutral-100">
+    <div class="container pb-16 text-center">
+      <div aria-hidden="true" class="mx-auto h-0.5 max-w-[430px] bg-tint-400"></div>
+      <h2 id="support-block-title" class="mt-16 type-h2 text-main-300">{{ support.title }}</h2>
+      {% if support.description %}
+        <p class="mt-4 text-lg text-tint-500">{{ support.description }}</p>
+      {% endif %}
+      {% if support.link_page and support.link_label %}
+        {{ include('components/button.twig', {
+          label: support.link_label,
+          href: support.link_page,
+          variant: 'outline',
+          size: 'lg',
+          class: 'mt-10',
+        }, with_context: false) }}
+      {% endif %}
+    </div>
+  </section>
+{% endif %}
