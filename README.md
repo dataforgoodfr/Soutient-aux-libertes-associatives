@@ -82,3 +82,28 @@ Chaque pull request et chaque push sur `main` lancent `.github/workflows/ci.yml`
 - `docker-build` : construction de l'image de production, sans publication.
 
 La CI n'a pas de licence ACF Pro : les deux derniers jobs retirent ACF avant `composer install` (`--build-arg WITHOUT_ACF=1` pour Docker). L'image de production se construit avec la licence : `docker build --secret id=composer_auth,src=auth.json .`.
+
+## Déploiement
+
+`.github/workflows/deploy.yml` construit l'image avec la licence ACF Pro, la publie sur `ghcr.io/dataforgoodfr/soutient-aux-libertes-associatives` puis lance le déploiement Coolify :
+
+| Déclencheur         | Environnement GitHub | Tags de l'image                       |
+| ------------------- | -------------------- | ------------------------------------- |
+| merge sur `main`    | `staging`            | `main`, `sha-<commit>`                |
+| tag `vX.Y.Z` poussé | `production`         | `production`, `X.Y.Z`, `sha-<commit>` |
+
+Mise en production : `git tag v1.0.0 && git push origin v1.0.0`.
+
+### Configuration GitHub (droits admin)
+
+- Environnements `staging` (déploiement limité à la branche `main`) et `production` (limité aux tags `v*`), chacun avec :
+  - secrets : `COMPOSER_AUTH` (contenu de `auth.json`), `COOLIFY_TOKEN` (jeton d'API Coolify avec la permission `deploy`) ;
+  - variables : `COOLIFY_URL` (ex. `https://coolify.example.org`), `COOLIFY_RESOURCE_UUID` (ressource Coolify de l'environnement).
+- Rulesets : pull request obligatoire sur `main`, création des tags `v*` réservée aux mainteneurs. Sans eux, toute personne ayant l'écriture peut lire la licence.
+- Le paquet GHCR doit rester privé : l'image contient ACF Pro.
+
+### Configuration Coolify
+
+- Une ressource « Docker Image » par environnement : image `ghcr.io/dataforgoodfr/soutient-aux-libertes-associatives`, tag `main` pour la staging, `production` pour la prod.
+- Accès au registre sur le serveur : `docker login ghcr.io` avec un jeton GitHub limité à `read:packages`.
+- Variables d'environnement Bedrock (`WP_ENV`, `WP_HOME`, `DB_*`, clés de sécurité) et volume persistant pour `/var/www/html/web/app/uploads`.
