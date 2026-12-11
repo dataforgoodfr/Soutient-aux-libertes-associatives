@@ -10,6 +10,9 @@
   {% include 'partials/header.twig' %}
   <main id="contenu" class="grow">
     {% block content %}{% endblock %}
+    {% block support_block %}
+      {{ include('partials/support-block.twig') }}
+    {% endblock %}
   </main>
   {% include 'partials/footer.twig' %}
   {{ function('wp_footer') }}

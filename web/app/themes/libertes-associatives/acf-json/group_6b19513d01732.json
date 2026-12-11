@@ -3,6 +3,24 @@
     "title": "Global",
     "fields": [
         {
+            "key": "field_3f6364a59408b",
+            "label": "Pied de page",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
             "key": "field_6b19513de3c58",
             "label": "Adresse",
             "name": "address",
@@ -60,7 +78,7 @@
             },
             "default_value": "",
             "allow_in_bindings": 0,
-            "placeholder": "https://www.youtube.com/@…"
+            "placeholder": "https:\/\/www.youtube.com\/@…"
         },
         {
             "key": "field_08a43d9933703",
@@ -78,7 +96,7 @@
             },
             "default_value": "",
             "allow_in_bindings": 0,
-            "placeholder": "https://x.com/…"
+            "placeholder": "https:\/\/x.com\/…"
         },
         {
             "key": "field_10365ed401e37",
@@ -96,7 +114,7 @@
             },
             "default_value": "",
             "allow_in_bindings": 0,
-            "placeholder": "https://www.instagram.com/…"
+            "placeholder": "https:\/\/www.instagram.com\/…"
         },
         {
             "key": "field_94676f80bd808",
@@ -123,6 +141,131 @@
             "multiple": 0,
             "allow_null": 1,
             "allow_in_bindings": 0
+        },
+        {
+            "key": "field_bd26a592a82ad",
+            "label": "Besoin d'accompagnement",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_a6bd676c8ac75",
+            "label": "Besoin d'accompagnement",
+            "name": "support_block",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "Bloc affiché en bas des pages, sauf sur la page Contact.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_dea2ba0c7a231",
+                    "label": "Titre",
+                    "name": "title",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "Besoin d’accompagnement ?",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_3f9c8efc7c6cf",
+                    "label": "Description",
+                    "name": "description",
+                    "aria-label": "",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "Contactez-nous pour toute question ou demande d’accompagnement sur un sujet précis",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "rows": 2,
+                    "placeholder": "",
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_c3667704cc89f",
+                    "label": "Texte du bouton",
+                    "name": "link_label",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "Prendre contact",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_40bd3befbd5ce",
+                    "label": "Page de destination du bouton",
+                    "name": "link_page",
+                    "aria-label": "",
+                    "type": "page_link",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "post_type": [
+                        "page"
+                    ],
+                    "post_status": [
+                        "publish"
+                    ],
+                    "taxonomy": "",
+                    "allow_archives": 0,
+                    "multiple": 0,
+                    "allow_null": 1,
+                    "allow_in_bindings": 0
+                }
+            ]
         }
     ],
     "location": [
@@ -146,5 +289,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796822631
+    "modified": 1796892954
 }

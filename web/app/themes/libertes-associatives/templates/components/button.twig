@@ -1,0 +1,31 @@
+{%- set styles = {
+  primary: {
+    filled: 'bg-main-300 text-neutral-100 before:bg-main-400 disabled:bg-neutral-300 disabled:text-neutral-400',
+    outline: 'border border-main-300 text-main-300 before:bg-main-200 disabled:border-neutral-300 disabled:text-neutral-400',
+  },
+} -%}
+{%- set sizes = {
+  sm: 'min-h-7 px-3 py-1.5 text-xs font-medium',
+  md: 'min-h-8 px-4 py-2 text-sm font-semibold',
+  lg: 'min-h-10 px-5 py-2.5 text-md font-bold',
+} -%}
+{%- set classes = [
+  'relative isolate inline-flex items-center justify-center overflow-hidden rounded text-center font-heading transition-colors disabled:cursor-not-allowed',
+  'before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 before:transition-transform before:duration-200 hover:before:scale-x-100 focus-visible:before:scale-x-100 motion-reduce:before:transition-none disabled:before:hidden',
+  styles[color ?? 'primary'][variant ?? 'filled'],
+  sizes[size ?? 'md'],
+  class ?? '',
+]|join(' ')|trim -%}
+
+{%- if href ?? false -%}
+  <a href="{{ href }}" class="{{ classes }}"
+     {%- if new_tab ?? false %} target="_blank" rel="noopener"{% endif %}>
+    {{- label -}}
+    {%- if new_tab ?? false %}<span class="sr-only"> (nouvel onglet)</span>{% endif -%}
+  </a>
+{%- else -%}
+  <button type="{{ type ?? 'button' }}" class="{{ classes }}"
+          {%- if disabled ?? false %} disabled{% endif %}>
+    {{- label -}}
+  </button>
+{%- endif -%}
