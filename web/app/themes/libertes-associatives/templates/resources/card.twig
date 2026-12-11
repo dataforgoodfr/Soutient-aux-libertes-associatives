@@ -1,5 +1,5 @@
 {% set type = resource.terms('resource_type')|first %}
-{% set theme = resource.terms('resource_theme')|first %}
+{% set resource_theme = resource.terms('resource_theme')|first %}
 
 <li>
   <article>
@@ -10,6 +10,6 @@
         {{ type.name }}
       </p>
     {% endif %}
-    {% if theme %}<p>{{ theme.name }}</p>{% endif %}
+    {% if resource_theme %}<p>{{ resource_theme.name }}</p>{% endif %}
   </article>
 </li>

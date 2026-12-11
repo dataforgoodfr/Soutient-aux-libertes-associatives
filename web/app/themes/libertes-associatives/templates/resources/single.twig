@@ -1,12 +1,11 @@
 {% extends 'index.twig' %}
 
-{% set type = post.terms('resource_type')|first %}
-{% set theme = post.terms('resource_theme')|first %}
-
 {% block content %}
+  {% set type = post.terms('resource_type')|first %}
+  {% set resource_theme = post.terms('resource_theme')|first %}
   <article class="container py-12">
     <h1 class="type-h1">{{ post.title }}</h1>
-    {% if type or theme %}
+    {% if type or resource_theme %}
       <ul>
         {% if type %}
           <li class="flex items-center gap-2">
@@ -14,7 +13,7 @@
             {{ type.name }}
           </li>
         {% endif %}
-        {% if theme %}<li>{{ theme.name }}</li>{% endif %}
+        {% if resource_theme %}<li>{{ resource_theme.name }}</li>{% endif %}
       </ul>
     {% endif %}
     {% include 'flexible/sections.twig' with { sections: post.meta('page') } only %}
