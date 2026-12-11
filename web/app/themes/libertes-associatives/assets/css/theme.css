@@ -30,9 +30,12 @@
     --color-tint-500: #4c5774;
     --color-tint-400: #6a7590;
     --color-tint-300: #8791ab;
+    --color-tint-200: #aeb6cb;
     --color-main-400: #3e2f9d;
     --color-main-300: #5b4ac9;
     --color-main-200: #e9e6f9;
+    --color-second-600: #46ce8a;
+    --color-second-300: #dcf9eb;
     --color-text: #141414;
     --color-background: #ebeef4;
     --color-background-default-hover: #f8f9fa;
@@ -304,6 +307,9 @@
   .min-h-\[calc\(100dvh-var\(--wp-admin--admin-bar--height\,0px\)\)\] {
     min-height: calc(100dvh - var(--wp-admin--admin-bar--height,0px));
   }
+  .w-11 {
+    width: calc(var(--spacing) * 11);
+  }
   .w-50 {
     width: calc(var(--spacing) * 50);
   }
@@ -358,11 +364,20 @@
   .gap-10 {
     gap: calc(var(--spacing) * 10);
   }
+  .gap-x-3 {
+    column-gap: calc(var(--spacing) * 3);
+  }
+  .gap-x-4 {
+    column-gap: calc(var(--spacing) * 4);
+  }
   .gap-x-6 {
     column-gap: calc(var(--spacing) * 6);
   }
   .gap-x-12 {
     column-gap: calc(var(--spacing) * 12);
+  }
+  .gap-y-2 {
+    row-gap: calc(var(--spacing) * 2);
   }
   .gap-y-4 {
     row-gap: calc(var(--spacing) * 4);
@@ -411,6 +426,12 @@
   }
   .bg-tint-400 {
     background-color: var(--color-tint-400);
+  }
+  .fill-second-300 {
+    fill: var(--color-second-300);
+  }
+  .fill-second-600 {
+    fill: var(--color-second-600);
   }
   .object-cover {
     object-fit: cover;
@@ -510,6 +531,9 @@
   .text-neutral-100 {
     color: var(--color-neutral-100);
   }
+  .text-tint-400 {
+    color: var(--color-tint-400);
+  }
   .text-tint-500 {
     color: var(--color-tint-500);
   }
@@ -540,6 +564,22 @@
     content: var(--tw-content);
     z-index: calc(10 * -1);
   }
+  .before\:mr-4::before {
+    content: var(--tw-content);
+    margin-right: calc(var(--spacing) * 4);
+  }
+  .before\:inline-block::before {
+    content: var(--tw-content);
+    display: inline-block;
+  }
+  .before\:h-6::before {
+    content: var(--tw-content);
+    height: calc(var(--spacing) * 6);
+  }
+  .before\:w-0\.5::before {
+    content: var(--tw-content);
+    width: calc(var(--spacing) * 0.5);
+  }
   .before\:origin-left::before {
     content: var(--tw-content);
     transform-origin: 0;
@@ -556,6 +596,14 @@
   .before\:bg-main-400::before {
     content: var(--tw-content);
     background-color: var(--color-main-400);
+  }
+  .before\:bg-tint-200::before {
+    content: var(--tw-content);
+    background-color: var(--color-tint-200);
+  }
+  .before\:align-middle::before {
+    content: var(--tw-content);
+    vertical-align: middle;
   }
   .before\:transition-transform::before {
     content: var(--tw-content);

@@ -1,21 +1,42 @@
 {% extends 'index.twig' %}
 
 {% block content %}
-  {% set type = post.terms('resource_type')|first %}
-  {% set resource_theme = post.terms('resource_theme')|first %}
-  <article class="container py-12">
-    <h1 class="type-h1">{{ post.title }}</h1>
-    {% if type or resource_theme %}
-      <ul>
-        {% if type %}
-          <li class="flex items-center gap-2">
-            {% if type.meta('icon') %}{% include 'components/icon.twig' with { name: type.meta('icon'), class: 'size-5' } only %}{% endif %}
-            {{ type.name }}
-          </li>
+  {% set source = post.meta('source') %}
+  {% set reading_time = post.meta('duree_de_lecture') %}
+  {% set reading_level = post.meta('niveau_de_lecture') %}
+  {% set is_modified = post.modified_date('Y-m-d') != post.date('Y-m-d') %}
+  <div class="container">
+    <header class="mt-20">
+      <h1 class="text-center type-h2 text-tint-600">{{ post.title }}</h1>
+      {% if source %}
+        <p class="mt-6 text-center text-tint-400 text-lg">Ressource partagée par {{ source }}</p>
+      {% endif %}
+      <div class="mx-auto mt-4 h-0.5 w-11 bg-tint-400"></div>
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-x-12 gap-y-2 text-tint-400">
+        <p class="flex flex-wrap items-center gap-x-4">
+          <span>Publié le <time datetime="{{ post.date('Y-m-d') }}">{{ post.date('d/m/Y') }}</time></span>
+          {% if is_modified %}
+            <span class="before:mr-4 before:inline-block before:h-6 before:w-0.5 before:bg-tint-200 before:align-middle">Modifié le <time datetime="{{ post.modified_date('Y-m-d') }}">{{ post.modified_date('d/m/Y') }}</time></span>
+          {% endif %}
+        </p>
+        {% if reading_time or reading_level %}
+          <p class="flex flex-wrap items-center gap-x-3">
+            {% if reading_time %}
+              <span class="flex items-center gap-1">
+                {% include 'components/icon.twig' with { name: 'clock', class: 'size-6 shrink-0' } only %}
+                Temps de lecture&nbsp;: {{ reading_time }}
+              </span>
+            {% endif %}
+            {% if reading_level %}
+              <span class="flex items-center gap-2">
+                {% include 'components/reading-level.twig' with { level: reading_level } only %}
+                {{ function('get_field_object', 'niveau_de_lecture', post.id).choices[reading_level] }}
+              </span>
+            {% endif %}
+          </p>
         {% endif %}
-        {% if resource_theme %}<li>{{ resource_theme.name }}</li>{% endif %}
-      </ul>
-    {% endif %}
+      </div>
+    </header>
     {% include 'flexible/sections.twig' with { sections: post.meta('page') } only %}
-  </article>
+  </div>
 {% endblock %}
