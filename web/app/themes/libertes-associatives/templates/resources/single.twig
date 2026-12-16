@@ -2,8 +2,8 @@
 
 {% block content %}
   {% set source = post.meta('source') %}
-  {% set reading_time = post.meta('duree_de_lecture') %}
-  {% set reading_level = post.meta('niveau_de_lecture') %}
+  {% set reading_time = post.meta('reading_time') %}
+  {% set reading_level = post.meta('reading_level') %}
   {% set is_modified = post.modified_date('Y-m-d') != post.date('Y-m-d') %}
   <div class="container">
     <header class="mt-20">
@@ -30,13 +30,13 @@
             {% if reading_level %}
               <span class="flex items-center gap-2">
                 {% include 'components/reading-level.twig' with { level: reading_level } only %}
-                {{ function('get_field_object', 'niveau_de_lecture', post.id).choices[reading_level] }}
+                {{ function('get_field_object', 'reading_level', post.id).choices[reading_level] }}
               </span>
             {% endif %}
           </p>
         {% endif %}
       </div>
     </header>
-    {% include 'flexible/sections.twig' with { sections: post.meta('page') } only %}
+    {% include 'components/content-builder.twig' with { sections: post.meta('page') } only %}
   </div>
 {% endblock %}

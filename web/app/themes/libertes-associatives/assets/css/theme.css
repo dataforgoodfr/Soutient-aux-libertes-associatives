@@ -7,10 +7,15 @@
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
     --spacing: 0.25rem;
+    --container-2xl: 42rem;
+    --container-3xl: 48rem;
+    --container-4xl: 56rem;
     --text-xs: 0.75rem;
     --text-xs--line-height: 0.875rem;
     --text-sm: 0.875rem;
     --text-sm--line-height: 1rem;
+    --text-base: 1rem;
+    --text-base--line-height: calc(1.5 / 1);
     --text-lg: 1.125rem;
     --text-lg--line-height: 1.25rem;
     --font-weight-medium: 500;
@@ -18,11 +23,14 @@
     --font-weight-bold: 700;
     --font-weight-extrabold: 800;
     --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --aspect-video: 16 / 9;
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
     --font-heading: "Lexend", ui-sans-serif, system-ui, sans-serif;
+    --color-neutral-600: #363636;
     --color-neutral-400: #c4c4c4;
     --color-neutral-300: #e5e5e5;
     --color-neutral-100: #ffffff;
@@ -45,6 +53,8 @@
     --text-h2--line-height: 2.5rem;
     --text-h4: 1.25rem;
     --text-h4--line-height: 1.5rem;
+    --text-h5: 1rem;
+    --text-h5--line-height: 1.25rem;
     --text-md: 1rem;
     --text-md--line-height: 1.125rem;
   }
@@ -235,6 +245,11 @@
     @media (width >= 96rem) {
       max-width: 96rem;
     }
+  }
+  .m-0 {
+    margin: 0px;
+  }
+  .container {
     margin-inline: auto;
     padding-inline: calc(var(--spacing) * 5);
     @media (width >= 48rem) {
@@ -259,6 +274,9 @@
   .mt-20 {
     margin-top: calc(var(--spacing) * 20);
   }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
   .ml-auto {
     margin-left: auto;
   }
@@ -273,6 +291,12 @@
   }
   .inline-flex {
     display: inline-flex;
+  }
+  .aspect-3\/4 {
+    aspect-ratio: 3/4;
+  }
+  .aspect-video {
+    aspect-ratio: var(--aspect-video);
   }
   .size-5 {
     width: calc(var(--spacing) * 5);
@@ -294,6 +318,9 @@
   }
   .h-auto {
     height: auto;
+  }
+  .max-h-screen {
+    max-height: 100vh;
   }
   .min-h-7 {
     min-height: calc(var(--spacing) * 7);
@@ -319,11 +346,26 @@
   .w-full {
     width: 100%;
   }
+  .max-w-2xl {
+    max-width: var(--container-2xl);
+  }
+  .max-w-3xl {
+    max-width: var(--container-3xl);
+  }
+  .max-w-4xl {
+    max-width: var(--container-4xl);
+  }
   .max-w-40 {
     max-width: calc(var(--spacing) * 40);
   }
+  .max-w-279 {
+    max-width: calc(var(--spacing) * 279);
+  }
   .max-w-\[430px\] {
     max-width: 430px;
+  }
+  .max-w-full {
+    max-width: 100%;
   }
   .flex-1 {
     flex: 1;
@@ -364,6 +406,14 @@
   .gap-10 {
     gap: calc(var(--spacing) * 10);
   }
+  .gap-12 {
+    gap: calc(var(--spacing) * 12);
+  }
+  :where(.space-y-12 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 12) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 12) * calc(1 - var(--tw-space-y-reverse)));
+  }
   .gap-x-3 {
     column-gap: calc(var(--spacing) * 3);
   }
@@ -394,6 +444,9 @@
   .rounded-lg {
     border-radius: var(--radius-lg);
   }
+  .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
   .border {
     border-style: var(--tw-border-style);
     border-width: 1px;
@@ -423,6 +476,9 @@
   }
   .bg-neutral-100 {
     background-color: var(--color-neutral-100);
+  }
+  .bg-neutral-600 {
+    background-color: var(--color-neutral-600);
   }
   .bg-tint-400 {
     background-color: var(--color-tint-400);
@@ -490,8 +546,19 @@
     --tw-font-weight: var(--font-weight-extrabold);
     font-weight: var(--font-weight-extrabold);
   }
+  .type-h5 {
+    font-family: var(--font-heading);
+    font-size: var(--text-h5);
+    line-height: var(--tw-leading, var(--text-h5--line-height));
+    --tw-font-weight: var(--font-weight-extrabold);
+    font-weight: var(--font-weight-extrabold);
+  }
   .font-heading {
     font-family: var(--font-heading);
+  }
+  .text-base {
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
   }
   .text-lg {
     font-size: var(--text-lg);
@@ -512,6 +579,10 @@
   .text-xs {
     font-size: var(--text-xs);
     line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .leading-5 {
+    --tw-leading: calc(var(--spacing) * 5);
+    line-height: calc(var(--spacing) * 5);
   }
   .font-bold {
     --tw-font-weight: var(--font-weight-bold);
@@ -706,11 +777,20 @@
     }
   }
   @media (width >= 40rem) {
+    .sm\:aspect-10\/7 {
+      aspect-ratio: 10/7;
+    }
     .sm\:w-40 {
       width: calc(var(--spacing) * 40);
     }
   }
   @media (width >= 48rem) {
+    .md\:aspect-auto {
+      aspect-ratio: auto;
+    }
+    .md\:h-134\.5 {
+      height: calc(var(--spacing) * 134.5);
+    }
     .md\:w-2\/5 {
       width: calc(2 / 5 * 100%);
     }
@@ -728,6 +808,76 @@
     .lg\:pt-6 {
       padding-top: calc(var(--spacing) * 6);
     }
+  }
+  .\[\&_a\]\:underline a {
+    text-decoration-line: underline;
+  }
+  .\[\&_a\:hover\]\:text-main-300 a:hover {
+    color: var(--color-main-300);
+  }
+  .\[\&_blockquote\]\:border-l-2 blockquote {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 2px;
+  }
+  .\[\&_blockquote\]\:border-tint-200 blockquote {
+    border-color: var(--color-tint-200);
+  }
+  .\[\&_blockquote\]\:pl-4 blockquote {
+    padding-left: calc(var(--spacing) * 4);
+  }
+  .\[\&_em\]\:italic em {
+    font-style: italic;
+  }
+  .\[\&_h2\]\:type-h4 h2 {
+    font-family: var(--font-heading);
+    font-size: var(--text-h4);
+    line-height: var(--tw-leading, var(--text-h4--line-height));
+    --tw-font-weight: var(--font-weight-extrabold);
+    font-weight: var(--font-weight-extrabold);
+  }
+  .\[\&_h3\]\:type-h5 h3 {
+    font-family: var(--font-heading);
+    font-size: var(--text-h5);
+    line-height: var(--tw-leading, var(--text-h5--line-height));
+    --tw-font-weight: var(--font-weight-extrabold);
+    font-weight: var(--font-weight-extrabold);
+  }
+  .\[\&_iframe\]\:aspect-video iframe {
+    aspect-ratio: var(--aspect-video);
+  }
+  .\[\&_iframe\]\:h-auto iframe {
+    height: auto;
+  }
+  .\[\&_iframe\]\:w-full iframe {
+    width: 100%;
+  }
+  .\[\&_li\]\:mt-1 li {
+    margin-top: var(--spacing);
+  }
+  .\[\&_li\+li\]\:mt-6 li + li {
+    margin-top: calc(var(--spacing) * 6);
+  }
+  .\[\&_ol\]\:list-decimal ol {
+    list-style-type: decimal;
+  }
+  .\[\&_ol\]\:pl-6 ol {
+    padding-left: calc(var(--spacing) * 6);
+  }
+  .\[\&_strong\]\:font-bold strong {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .\[\&_ul\]\:list-disc ul {
+    list-style-type: disc;
+  }
+  .\[\&_ul\]\:pl-6 ul {
+    padding-left: calc(var(--spacing) * 6);
+  }
+  .\[\&\>\*\+\*\]\:mt-5 > * + * {
+    margin-top: calc(var(--spacing) * 5);
+  }
+  .\[\&\>\*\+\*\]\:mt-6 > * + * {
+    margin-top: calc(var(--spacing) * 6);
   }
 }
 @font-face {
@@ -786,12 +936,21 @@
     color: var(--color-text);
   }
 }
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
 @property --tw-border-style {
   syntax: "*";
   inherits: false;
   initial-value: solid;
 }
 @property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-leading {
   syntax: "*";
   inherits: false;
 }
@@ -827,8 +986,10 @@
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
+      --tw-space-y-reverse: 0;
       --tw-border-style: solid;
       --tw-font-weight: initial;
+      --tw-leading: initial;
       --tw-outline-style: solid;
       --tw-content: "";
       --tw-scale-x: 1;

@@ -19,8 +19,10 @@
 
 {%- if href ?? false -%}
   <a href="{{ href }}" class="{{ classes }}"
-     {%- if new_tab ?? false %} target="_blank" rel="noopener"{% endif %}>
+     {%- if new_tab ?? false %} target="_blank" rel="noopener"{% endif %}
+     {%- if download ?? false %} download{% endif %}>
     {{- label -}}
+    {%- if hint ?? false %}<span class="sr-only"> ({{ hint }})</span>{% endif -%}
     {%- if new_tab ?? false %}<span class="sr-only"> (nouvel onglet)</span>{% endif -%}
   </a>
 {%- else -%}

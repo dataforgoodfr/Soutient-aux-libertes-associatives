@@ -19,14 +19,14 @@
             "layouts": {
                 "layout_6b1afcc560d28": {
                     "key": "layout_6b1afcc560d28",
-                    "name": "texte",
+                    "name": "text",
                     "label": "Texte",
                     "display": "block",
                     "sub_fields": [
                         {
                             "key": "field_6b1afcd860d2a",
                             "label": "Titre",
-                            "name": "titre",
+                            "name": "title",
                             "aria-label": "",
                             "type": "text",
                             "instructions": "",
@@ -47,7 +47,7 @@
                         {
                             "key": "field_6b1afce760d2b",
                             "label": "Contenu",
-                            "name": "contenu",
+                            "name": "content",
                             "aria-label": "",
                             "type": "wysiwyg",
                             "instructions": "",
@@ -104,14 +104,14 @@
                         {
                             "key": "field_6b1a78161793f",
                             "label": "Texte alternatif",
-                            "name": "texte_alternatif",
+                            "name": "alt_text",
                             "aria-label": "",
                             "type": "text",
                             "instructions": "Affiché si l’image n’est pas accessible (fichier cassé, lecteur d’écran, etc.)",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
-                                "width": "50",
+                                "width": "25",
                                 "class": "",
                                 "id": ""
                             },
@@ -121,6 +121,27 @@
                             "placeholder": "",
                             "prepend": "",
                             "append": ""
+                        },
+                        {
+                            "key": "field_6b1bdedc50b38",
+                            "label": "Image entière ?",
+                            "name": "full_image",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ui_on_text": "",
+                            "ui_off_text": ""
                         }
                     ],
                     "min": "",
@@ -135,7 +156,7 @@
                         {
                             "key": "field_6b1b012541dca",
                             "label": "Fichier source",
-                            "name": "fichier_source",
+                            "name": "file",
                             "aria-label": "",
                             "type": "file",
                             "instructions": "",
@@ -156,7 +177,7 @@
                         {
                             "key": "field_6b1b015341dcb",
                             "label": "Lien",
-                            "name": "lien",
+                            "name": "url",
                             "aria-label": "",
                             "type": "url",
                             "instructions": "Remplir ce champ si la source est sur internet",
@@ -177,14 +198,14 @@
                 },
                 "layout_6b1b019941dcc": {
                     "key": "layout_6b1b019941dcc",
-                    "name": "video_ou_son",
+                    "name": "embed",
                     "label": "Vidéo ou son",
                     "display": "block",
                     "sub_fields": [
                         {
                             "key": "field_6b1b01a541dce",
                             "label": "Contenu embarqué",
-                            "name": "contenu_embarque",
+                            "name": "embed",
                             "aria-label": "",
                             "type": "oembed",
                             "instructions": "",
@@ -205,14 +226,14 @@
                 },
                 "layout_6b1b01c141dcf": {
                     "key": "layout_6b1b01c141dcf",
-                    "name": "bouton",
+                    "name": "button",
                     "label": "Bouton",
                     "display": "block",
                     "sub_fields": [
                         {
                             "key": "field_6b1b01c741dd1",
                             "label": "Libellé",
-                            "name": "libelle",
+                            "name": "label",
                             "aria-label": "",
                             "type": "text",
                             "instructions": "",
@@ -233,7 +254,7 @@
                         {
                             "key": "field_6b1b01e741dd2",
                             "label": "Lien",
-                            "name": "lien",
+                            "name": "url",
                             "aria-label": "",
                             "type": "url",
                             "instructions": "",
@@ -298,5 +319,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796932230
+    "modified": 1796988848
 }
