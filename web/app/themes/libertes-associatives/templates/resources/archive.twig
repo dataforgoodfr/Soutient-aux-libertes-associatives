@@ -1,0 +1,27 @@
+{% extends 'index.twig' %}
+
+{% block content %}
+  <header class="bg-main-200">
+    <div class="container pt-14 pb-10 md:pt-20">
+      <h1 class="flex items-center gap-4 type-h2 text-tint-600">
+        {% if icon ?? false %}{% include 'components/icon.twig' with { name: icon, class: 'size-8 shrink-0' } only %}{% endif %}
+        {{ title }}
+      </h1>
+      {% if description %}
+        <div class="mt-4 max-w-[812px] text-tint-500 md:ml-12 [&_p+p]:mt-3">{{ description|wpautop }}</div>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="container mt-14 mb-20">
+    {% include 'resources/search-bar.twig' with { action: link, label: search_label, query: search_query } only %}
+
+    {% include 'resources/list.twig' with {
+      posts: posts,
+      title: search_query ? 'Résultats pour « ' ~ search_query ~ ' »' : list_title ?? null,
+      empty_message: search_query ? 'Aucune ressource ne correspond à votre recherche.' : null,
+    } only %}
+  </div>
+{% endblock %}
+
+{% block support_block %}{% endblock %}

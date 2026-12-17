@@ -1,15 +1,11 @@
-{% set type = resource.terms('resource_type')|first %}
-{% set resource_theme = resource.terms('resource_theme')|first %}
-
 <li>
-  <article>
-    <h2 class="type-h4"><a href="{{ resource.link }}">{{ resource.title }}</a></h2>
-    {% if type %}
-      <p class="flex items-center gap-2">
-        {% if type.meta('icon') %}{% include 'components/icon.twig' with { name: type.meta('icon'), class: 'size-5' } only %}{% endif %}
-        {{ type.name }}
-      </p>
-    {% endif %}
-    {% if resource_theme %}<p>{{ resource_theme.name }}</p>{% endif %}
-  </article>
+  {% include 'components/card.twig' with {
+    title: resource.title,
+    date: resource.date('Y-m-d'),
+    text: resource.post_excerpt,
+    image: resource.thumbnail,
+    link: resource.link,
+    link_label: 'Lire la ressource',
+    heading_level: heading_level ?? 2,
+  } only %}
 </li>

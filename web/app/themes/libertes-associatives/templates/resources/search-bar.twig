@@ -1,0 +1,12 @@
+<form role="search" action="{{ action }}" method="get" class="grid items-center gap-4 md:grid-cols-[1fr_minmax(0,546px)_1fr]">
+  <div class="relative md:col-start-2">
+    <label for="resource-search" class="sr-only">{{ label }}</label>
+    {% include 'components/icon.twig' with { name: 'search', class: 'pointer-events-none absolute top-1/2 left-4 size-6 -translate-y-1/2 text-tint-400' } only %}
+    <input id="resource-search" type="search" name="recherche" value="{{ query }}" placeholder="{{ label }}"
+           class="h-12 w-full rounded border border-neutral-300 bg-neutral-100 pr-4 pl-13 text-tint-600 placeholder:text-tint-400 focus:border-main-300 focus:outline-2 focus:outline-offset-0 focus:outline-main-300">
+  </div>
+  <button type="submit" class="sr-only">Rechercher</button>
+  {% if query %}
+    {% include 'components/button.twig' with { label: 'Effacer tout', href: action, variant: 'ghost', class: 'justify-self-end' } only %}
+  {% endif %}
+</form>

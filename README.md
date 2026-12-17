@@ -63,3 +63,6 @@ web/wp/                  Cœur WordPress (non versionné)
 | `ddev wp ...` | WP-CLI |
 | `ddev composer lint` | Vérifier le style PHP (Pint) |
 | `ddev composer test` | Tests (Pest) |
+| `ddev npm run watch:css` | Recompiler le CSS à chaque modification |
+
+Le CSS du thème (`assets/css/theme.css`) n'est pas versionné : il est compilé par `npm run build:css`, lancé automatiquement à chaque `ddev start` et lors du déploiement.

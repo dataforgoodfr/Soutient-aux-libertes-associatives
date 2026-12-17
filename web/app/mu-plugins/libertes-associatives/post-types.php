@@ -29,7 +29,7 @@ add_action('init', function () {
         ],
         'public'        => true,
         'show_in_rest'  => true,
-        'has_archive'   => false,
+        'has_archive'   => 'ressources',
         'rewrite'       => ['slug' => 'ressources', 'with_front' => false],
         'menu_icon'     => 'dashicons-book-alt',
         'menu_position' => 5,

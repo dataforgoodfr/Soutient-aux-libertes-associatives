@@ -44,3 +44,6 @@ web/app/languages/
 
 # twig-cs-fixer
 .twig-cs-fixer.cache
+
+# CSS compilé (npm run build:css)
+web/app/themes/libertes-associatives/assets/css/theme.css

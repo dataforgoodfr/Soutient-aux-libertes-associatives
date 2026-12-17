@@ -2,7 +2,15 @@
 
 use Timber\Timber;
 
-$context = Timber::context();
-$context['term'] = Timber::get_term();
+$term = Timber::get_term();
 
-Timber::render('resources/type.twig', $context);
+$context = Timber::context();
+$context['title'] = $term->name;
+$context['icon'] = $term->meta('icon');
+$context['description'] = $term->description;
+$context['link'] = $term->link();
+$context['search_label'] = 'Rechercher dans ' . $term->name;
+$context['list_title'] = $term->name;
+$context['search_query'] = trim((string) get_query_var('recherche'));
+
+Timber::render('resources/archive.twig', $context);

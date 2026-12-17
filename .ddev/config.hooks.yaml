@@ -1,0 +1,3 @@
+hooks:
+  post-start:
+    - exec: npm ci && npm run build:css
