@@ -13,7 +13,7 @@
         {{ term.description|wpautop }}
       </div>
     </header>
-    {% include 'resources/list.twig' %}
+    {% include 'resources/list.twig' with { show_theme: false } %}
   </section>
 {% endblock %}
 

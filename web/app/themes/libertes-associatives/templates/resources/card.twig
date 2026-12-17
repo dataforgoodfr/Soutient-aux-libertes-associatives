@@ -1,8 +1,12 @@
+{% set theme = show_theme ?? true ? resource.terms({ taxonomy: 'resource_theme' })|first : null %}
+
 <li>
   {% include 'components/card.twig' with {
     title: resource.title,
     date: resource.date('Y-m-d'),
     text: resource.post_excerpt,
+    badge: theme ? theme.name : null,
+    badge_hint: 'Thématique',
     image: resource.thumbnail,
     link: resource.link,
     link_label: 'Lire la ressource',
