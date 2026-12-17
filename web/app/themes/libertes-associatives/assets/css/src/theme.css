@@ -143,7 +143,7 @@
 
 @layer base {
   body {
-    @apply text-md text-text bg-background;
+    @apply text-md/normal text-text bg-background;
   }
 }
 
