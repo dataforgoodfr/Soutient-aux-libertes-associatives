@@ -1,6 +1,6 @@
-document.querySelectorAll('[data-filter-dropdown]').forEach((dropdown) => {
-  const button = dropdown.querySelector('button');
-  const form = dropdown.closest('form');
+document.querySelectorAll('[data-dropdown]').forEach((dropdown) => {
+  const button = dropdown.querySelector('[aria-expanded]');
+  const form = 'submitOnClose' in dropdown.dataset ? dropdown.closest('form') : null;
   const checkedValues = () => [...dropdown.querySelectorAll('input:checked')].map((input) => input.value).join();
   const isOpen = () => button.getAttribute('aria-expanded') === 'true';
   let valuesOnOpen = '';
@@ -17,7 +17,7 @@ document.querySelectorAll('[data-filter-dropdown]').forEach((dropdown) => {
 
     button.setAttribute('aria-expanded', 'false');
 
-    if (checkedValues() !== valuesOnOpen) {
+    if (form && checkedValues() !== valuesOnOpen) {
       form.requestSubmit();
     }
   };

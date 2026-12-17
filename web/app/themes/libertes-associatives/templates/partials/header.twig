@@ -7,16 +7,29 @@
 
     {% if primary_menu %}
       <nav aria-label="Menu principal" class="flex-1">
-        <ul class="flex flex-wrap items-center justify-center gap-1 font-heading text-sm/5 text-tint-600">
+        <ul class="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-sm/5 text-tint-600">
           {% for item in primary_menu.items %}
-            <li>
-              <a href="{{ item.link }}"
-                 class="block px-3 py-2 hover:bg-background-default-hover focus:bg-background-default-hover active:bg-background-default-hover"
-                 {%- if item.current %} aria-current="page"{% endif %}
-                 {%- if item.is_target_blank %} target="_blank" rel="noopener"{% endif %}>
-                {{ item.title }}
-              </a>
-            </li>
+            {% set item_classes = 'block rounded-sm transition-colors hover:text-main-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-main-300' %}
+            {% if item.children %}
+              {% set submenu_id = 'sous-menu-' ~ item.id %}
+              <li class="relative" data-dropdown>
+                <button type="button" aria-expanded="false" aria-controls="{{ submenu_id }}"
+                        class="peer group flex items-center gap-2 {{ item_classes }} aria-expanded:text-main-300">
+                  {{ item.title }}
+                  {% include 'components/icon.twig' with { name: 'caret-down', class: 'size-4 shrink-0 transition-transform duration-200 group-aria-expanded:rotate-180 motion-reduce:transition-none' } only %}
+                </button>
+                {% include 'partials/submenu.twig' with { item: item, id: submenu_id } only %}
+              </li>
+            {% else %}
+              <li>
+                <a href="{{ item.link }}"
+                   class="{{ item_classes }}"
+                   {%- if item.current %} aria-current="page"{% endif %}
+                   {%- if item.is_target_blank %} target="_blank" rel="noopener"{% endif %}>
+                  {{ item.title }}
+                </a>
+              </li>
+            {% endif %}
           {% endfor %}
         </ul>
       </nav>

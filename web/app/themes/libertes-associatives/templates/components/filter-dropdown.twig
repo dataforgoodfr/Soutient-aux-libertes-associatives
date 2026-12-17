@@ -1,7 +1,7 @@
 {% set panel_id = 'filtre-' ~ name %}
 {% set count = selected|length %}
 
-<div class="relative" data-filter-dropdown>
+<div class="relative" data-dropdown data-submit-on-close>
   <button type="button" aria-expanded="false" aria-controls="{{ panel_id }}"
           class="peer group flex h-12 items-center gap-2 rounded px-2 text-md text-tint-600 transition-colors hover:text-main-300 focus-visible:outline-2 focus-visible:outline-main-300 aria-expanded:text-main-300">
     {% include 'components/icon.twig' with { name: icon, class: 'size-5 shrink-0' } only %}

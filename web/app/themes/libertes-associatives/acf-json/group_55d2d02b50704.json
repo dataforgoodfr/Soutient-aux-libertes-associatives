@@ -1,0 +1,140 @@
+{
+    "key": "group_55d2d02b50704",
+    "title": "Élément du menu principal",
+    "fields": [
+        {
+            "aria-label": "",
+            "instructions": "Pour les éléments de premier niveau qui ont des enfants. Détaillé : titre et lien « Tout voir » vers cet élément, enfants sur 2 colonnes avec icône et description, encart en bas.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_e73d2aab1aee",
+            "label": "Sous-menu",
+            "name": "submenu_style",
+            "type": "select",
+            "choices": {
+                "simple": "Simple",
+                "detailed": "Détaillé"
+            },
+            "default_value": "simple",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "allow_in_bindings": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "aria-label": "",
+            "instructions": "Laisser vide pour ne pas afficher d'encart.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_e73d2aab1aee",
+                        "operator": "==",
+                        "value": "detailed"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_dc976945e5d9",
+            "label": "Encart du bas",
+            "name": "submenu_footer",
+            "type": "group",
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "aria-label": "",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_9ce236d3616f",
+                    "label": "Titre",
+                    "name": "title",
+                    "type": "text",
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "aria-label": "",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_94f51f6d6a45",
+                    "label": "Texte",
+                    "name": "text",
+                    "type": "text",
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "aria-label": "",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_b69a9fb5b861",
+                    "label": "Lien",
+                    "name": "link",
+                    "type": "link",
+                    "return_format": "array",
+                    "allow_in_bindings": 0
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "nav_menu_item",
+                "operator": "==",
+                "value": "location/primary"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1797525185
+}

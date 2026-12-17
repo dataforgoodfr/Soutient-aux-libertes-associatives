@@ -27,6 +27,27 @@
             "mime_types": "jpg, jpeg, png, webp",
             "allow_in_bindings": 0,
             "preview_size": "medium"
+        },
+        {
+            "aria-label": "",
+            "instructions": "Affichée sous le nom du thème dans le menu principal.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_76e48f9e2c534",
+            "label": "Description courte",
+            "name": "short_description",
+            "type": "textarea",
+            "default_value": "",
+            "maxlength": 90,
+            "allow_in_bindings": 0,
+            "rows": 2,
+            "placeholder": "",
+            "new_lines": ""
         }
     ],
     "location": [
@@ -50,5 +71,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796896183
+    "modified": 1797525924
 }
