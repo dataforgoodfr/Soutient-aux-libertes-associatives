@@ -16,9 +16,9 @@
                 <button type="button" aria-expanded="false" aria-controls="{{ submenu_id }}"
                         class="peer group flex cursor-pointer items-center gap-2 {{ item_classes }} aria-expanded:text-main-300">
                   {{ item.title }}
-                  {% include 'components/icon.twig' with { name: 'caret-down', class: 'size-4 shrink-0 transition-transform duration-200 group-aria-expanded:rotate-180 motion-reduce:transition-none' } only %}
+                  {{ include('components/icon.twig', {name: 'caret-down', class: 'size-4 shrink-0 transition-transform duration-200 group-aria-expanded:rotate-180 motion-reduce:transition-none'}, false) }}
                 </button>
-                {% include 'partials/submenu.twig' with { item: item, id: submenu_id } only %}
+                {{ include('partials/submenu.twig', {item: item, id: submenu_id}, false) }}
               </li>
             {% else %}
               <li>

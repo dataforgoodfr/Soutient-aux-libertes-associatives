@@ -2,18 +2,18 @@
 {% set item_classes = base_classes ~ ' border-neutral-300 bg-neutral-100 text-tint-600' %}
 {% set link_classes = item_classes ~ ' transition-colors hover:border-main-300 hover:text-main-300 focus-visible:border-main-300' %}
 {% set disabled_classes = base_classes ~ ' border-neutral-200 bg-neutral-100 text-neutral-500' %}
-{% set pages = pagination.pages|length ? pagination.pages : [{ title: 1, current: true }] %}
+{% set pages = pagination.pages|length ? pagination.pages : [{title: 1, current: true}] %}
 
 <nav aria-label="Pagination" class="mt-6">
   <ul class="flex flex-wrap justify-center gap-2">
     <li>
       {% if pagination.prev %}
         <a href="{{ pagination.prev.link }}" class="{{ link_classes }}">
-          {% include 'components/icon.twig' with { name: 'caret-left', label: 'Page précédente', class: 'size-6' } only %}
+          {{ include('components/icon.twig', {name: 'caret-left', label: 'Page précédente', class: 'size-6'}, false) }}
         </a>
       {% else %}
         <span class="{{ disabled_classes }}" aria-hidden="true">
-          {% include 'components/icon.twig' with { name: 'caret-left', class: 'size-6' } only %}
+          {{ include('components/icon.twig', {name: 'caret-left', class: 'size-6'}, false) }}
         </span>
       {% endif %}
     </li>
@@ -31,11 +31,11 @@
     <li>
       {% if pagination.next %}
         <a href="{{ pagination.next.link }}" class="{{ link_classes }}">
-          {% include 'components/icon.twig' with { name: 'caret-right', label: 'Page suivante', class: 'size-6' } only %}
+          {{ include('components/icon.twig', {name: 'caret-right', label: 'Page suivante', class: 'size-6'}, false) }}
         </a>
       {% else %}
         <span class="{{ disabled_classes }}" aria-hidden="true">
-          {% include 'components/icon.twig' with { name: 'caret-right', class: 'size-6' } only %}
+          {{ include('components/icon.twig', {name: 'caret-right', class: 'size-6'}, false) }}
         </span>
       {% endif %}
     </li>

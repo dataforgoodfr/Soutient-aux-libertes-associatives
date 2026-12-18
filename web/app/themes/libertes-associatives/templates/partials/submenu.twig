@@ -3,12 +3,12 @@
 
 {% if detailed %}
   {% set footer = function('get_field', 'submenu_footer', item.id) %}
-  {% set group = { resource_theme: 'theme', resource_type: 'type' }[(item.children|first).object] ?? null %}
+  {% set group = {resource_theme: 'theme', resource_type: 'type'}[(item.children|first).object] ?? null %}
   {% set see_all_link = item.object == 'resource' and group ? item.link ~ '?par=' ~ group : item.link %}
   <div id="{{ id }}" class="{{ panel_classes }} left-1/2 w-[540px] max-w-[calc(100vw-2.5rem)] -translate-x-1/2">
     <div class="flex items-center justify-between gap-6 border-b border-neutral-300 px-6 py-5">
       <p class="text-md font-semibold text-tint-600">{{ item.title }}</p>
-      {% include 'components/button.twig' with { label: 'Tout voir', hint: item.title, href: see_all_link, variant: 'ghost', class: 'shrink-0' } only %}
+      {{ include('components/button.twig', {label: 'Tout voir', hint: item.title, href: see_all_link, variant: 'ghost', class: 'shrink-0'}, false) }}
     </div>
     <ul class="grid gap-x-6 gap-y-3 p-4 sm:grid-cols-2">
       {% for child in item.children %}
@@ -20,7 +20,7 @@
              class="flex gap-3 rounded p-2 {{ description ? 'items-start' : 'items-center' }} hover:bg-background-default-hover focus-visible:outline-2 focus-visible:outline-main-300">
             {% if icon %}
               <span class="flex size-8 shrink-0 items-center justify-center rounded border border-neutral-300 text-main-300">
-                {% include 'components/icon.twig' with { name: icon, class: 'size-5' } only %}
+                {{ include('components/icon.twig', {name: icon, class: 'size-5'}, false) }}
               </span>
             {% endif %}
             <span>
@@ -40,13 +40,13 @@
           {% if footer.text %}<p class="mt-1 text-xs text-tint-500">{{ footer.text }}</p>{% endif %}
         </div>
         {% if footer.link %}
-          {% include 'components/button.twig' with {
+          {{ include('components/button.twig', {
             label: footer.link.title,
             href: footer.link.url,
             new_tab: footer.link.target == '_blank',
             variant: 'outline',
             class: 'shrink-0 bg-neutral-100',
-          } only %}
+          }, false) }}
         {% endif %}
       </div>
     {% endif %}

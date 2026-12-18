@@ -1,0 +1,13 @@
+vendor/
+web/wp/
+web/app/plugins/
+web/app/mu-plugins/
+web/app/uploads/
+web/app/cache/
+web/app/themes/libertes-associatives/acf-json/
+web/app/themes/libertes-associatives/assets/css/theme.css
+composer.lock
+package-lock.json
+LICENSE.md
+.ddev/
+*.local.md

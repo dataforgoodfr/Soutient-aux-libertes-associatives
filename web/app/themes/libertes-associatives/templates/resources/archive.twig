@@ -9,7 +9,7 @@
       {% endif %}
       <div class="min-w-0 grow">
         <h1 class="flex items-center gap-2 type-h2 text-tint-600">
-          {% if icon ?? false %}{% include 'components/icon.twig' with { name: icon, class: 'size-9 shrink-0 text-main-300' } only %}{% endif %}
+          {% if icon ?? false %}{{ include('components/icon.twig', {name: icon, class: 'size-9 shrink-0 text-main-300'}, false) }}{% endif %}
           {{ title }}
         </h1>
         {% if description %}
@@ -23,7 +23,7 @@
               {% set type_icon = type_link.term.meta('icon') %}
               <li>
                 <a href="{{ type_link.link }}" class="flex items-center gap-2 rounded text-tint-600 transition-colors hover:text-main-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main-300">
-                  {% if type_icon %}{% include 'components/icon.twig' with { name: type_icon, class: 'size-5 shrink-0' } only %}{% endif %}
+                  {% if type_icon %}{{ include('components/icon.twig', {name: type_icon, class: 'size-5 shrink-0'}, false) }}{% endif %}
                   {{ type_link.term.name }}
                 </a>
               </li>
@@ -35,15 +35,15 @@
   </header>
 
   <div class="container mt-14 mb-20">
-    {% include 'resources/search-bar.twig' with { action: link, label: search_label, query: search_query, filters: filters ?? [], hidden_fields: hidden_fields ?? [] } only %}
+    {{ include('resources/search-bar.twig', {action: link, label: search_label, query: search_query, filters: filters ?? [], hidden_fields: hidden_fields ?? []}, false) }}
 
     {% set results_title = search_query ? 'Résultats pour « ' ~ search_query ~ ' »' : null %}
     {% set empty_message = search_query ? 'Aucune ressource ne correspond à votre recherche.' : null %}
 
     {% if groups is defined %}
-      {% include 'resources/grouped-list.twig' with { posts: posts, groups: groups, title: results_title, empty_message: empty_message, show_theme: show_theme ?? true } only %}
+      {{ include('resources/grouped-list.twig', {posts: posts, groups: groups, title: results_title, empty_message: empty_message, show_theme: show_theme ?? true}, false) }}
     {% else %}
-      {% include 'resources/list.twig' with { posts: posts, title: results_title ?? list_title ?? null, empty_message: empty_message } only %}
+      {{ include('resources/list.twig', {posts: posts, title: results_title ?? list_title ?? null, empty_message: empty_message}, false) }}
     {% endif %}
   </div>
 {% endblock %}

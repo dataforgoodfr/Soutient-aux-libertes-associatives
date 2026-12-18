@@ -1,0 +1,4 @@
+{
+  "plugins": ["prettier-plugin-tailwindcss"],
+  "tailwindStylesheet": "./web/app/themes/libertes-associatives/assets/css/src/theme.css"
+}

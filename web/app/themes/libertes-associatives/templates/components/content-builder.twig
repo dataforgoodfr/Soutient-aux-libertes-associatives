@@ -1,7 +1,7 @@
 {% if sections %}
   <div class="mx-auto mt-10 flex max-w-279 flex-col gap-12">
     {% for section in sections %}
-      {% include 'components/content-builder/' ~ section.acf_fc_layout ~ '.twig' ignore missing with { section } only %}
+      {{ include('components/content-builder/' ~ section.acf_fc_layout ~ '.twig', {section: section}, false, true) }}
     {% endfor %}
   </div>
 {% endif %}

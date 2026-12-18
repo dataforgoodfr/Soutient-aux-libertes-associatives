@@ -23,13 +23,13 @@
           <p class="flex flex-wrap items-center gap-x-3">
             {% if reading_time %}
               <span class="flex items-center gap-1">
-                {% include 'components/icon.twig' with { name: 'clock', class: 'size-6 shrink-0' } only %}
+                {{ include('components/icon.twig', {name: 'clock', class: 'size-6 shrink-0'}, false) }}
                 Temps de lecture&nbsp;: {{ reading_time }}
               </span>
             {% endif %}
             {% if reading_level %}
               <span class="flex items-center gap-2">
-                {% include 'components/reading-level.twig' with { level: reading_level } only %}
+                {{ include('components/reading-level.twig', {level: reading_level}, false) }}
                 {{ function('get_field_object', 'reading_level', post.id).choices[reading_level] }}
               </span>
             {% endif %}
@@ -37,6 +37,6 @@
         {% endif %}
       </div>
     </header>
-    {% include 'components/content-builder.twig' with { sections: post.meta('page') } only %}
+    {{ include('components/content-builder.twig', {sections: post.meta('page')}, false) }}
   </div>
 {% endblock %}

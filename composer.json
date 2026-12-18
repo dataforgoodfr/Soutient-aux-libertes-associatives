@@ -17,7 +17,14 @@
     }
   ],
   "keywords": [
-    "bedrock", "composer", "roots", "wordpress-composer", "wordpress", "wp-composer", "wp-config", "wp"
+    "bedrock",
+    "composer",
+    "roots",
+    "wordpress-composer",
+    "wordpress",
+    "wp-composer",
+    "wp-config",
+    "wp"
   ],
   "support": {
     "issues": "https://github.com/roots/bedrock/issues",
@@ -49,7 +56,8 @@
   },
   "require-dev": {
     "laravel/pint": "^1.0",
-    "pestphp/pest": "^4.0"
+    "pestphp/pest": "^4.0",
+    "vincentlanglet/twig-cs-fixer": "^4.2"
   },
   "config": {
     "optimize-autoloader": true,
@@ -80,6 +88,8 @@
   "scripts": {
     "lint": "pint --test",
     "lint:fix": "pint",
-    "test": "pest"
+    "test": "pest",
+    "lint:twig": "twig-cs-fixer lint web/app/themes/libertes-associatives/templates",
+    "lint:twig:fix": "twig-cs-fixer fix web/app/themes/libertes-associatives/templates"
   }
 }
