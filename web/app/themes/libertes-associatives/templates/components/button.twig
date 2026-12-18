@@ -2,6 +2,7 @@
   primary: {
     filled: 'bg-main-300 text-neutral-100 before:bg-main-400 disabled:bg-neutral-300 disabled:text-neutral-400',
     outline: 'border border-main-300 text-main-300 before:bg-main-200 disabled:border-neutral-300 disabled:text-neutral-400',
+    ghost: 'text-main-300 before:bg-main-200 disabled:text-neutral-400',
   },
 } -%}
 {%- set sizes = {
@@ -19,8 +20,10 @@
 
 {%- if href ?? false -%}
   <a href="{{ href }}" class="{{ classes }}"
-     {%- if new_tab ?? false %} target="_blank" rel="noopener"{% endif %}>
+     {%- if new_tab ?? false %} target="_blank" rel="noopener"{% endif %}
+     {%- if download ?? false %} download{% endif %}>
     {{- label -}}
+    {%- if hint ?? false %}<span class="sr-only"> ({{ hint }})</span>{% endif -%}
     {%- if new_tab ?? false %}<span class="sr-only"> (nouvel onglet)</span>{% endif -%}
   </a>
 {%- else -%}

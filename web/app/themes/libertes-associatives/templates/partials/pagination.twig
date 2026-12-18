@@ -1,0 +1,43 @@
+{% set base_classes = 'flex size-8 items-center justify-center rounded border text-md' %}
+{% set item_classes = base_classes ~ ' border-neutral-300 bg-neutral-100 text-tint-600' %}
+{% set link_classes = item_classes ~ ' transition-colors hover:border-main-300 hover:text-main-300 focus-visible:border-main-300' %}
+{% set disabled_classes = base_classes ~ ' border-neutral-200 bg-neutral-100 text-neutral-500' %}
+{% set pages = pagination.pages|length ? pagination.pages : [{ title: 1, current: true }] %}
+
+<nav aria-label="Pagination" class="mt-6">
+  <ul class="flex flex-wrap justify-center gap-2">
+    <li>
+      {% if pagination.prev %}
+        <a href="{{ pagination.prev.link }}" class="{{ link_classes }}">
+          {% include 'components/icon.twig' with { name: 'caret-left', label: 'Page précédente', class: 'size-6' } only %}
+        </a>
+      {% else %}
+        <span class="{{ disabled_classes }}" aria-hidden="true">
+          {% include 'components/icon.twig' with { name: 'caret-left', class: 'size-6' } only %}
+        </span>
+      {% endif %}
+    </li>
+    {% for page in pages %}
+      <li>
+        {% if page.current %}
+          <span aria-current="page" class="{{ base_classes }} border-main-300 bg-main-300 text-neutral-100"><span class="sr-only">Page </span>{{ page.title }}</span>
+        {% elseif page.link %}
+          <a href="{{ page.link }}" class="{{ link_classes }}"><span class="sr-only">Page </span>{{ page.title }}</a>
+        {% else %}
+          <span class="{{ item_classes }} font-bold" aria-hidden="true">…</span>
+        {% endif %}
+      </li>
+    {% endfor %}
+    <li>
+      {% if pagination.next %}
+        <a href="{{ pagination.next.link }}" class="{{ link_classes }}">
+          {% include 'components/icon.twig' with { name: 'caret-right', label: 'Page suivante', class: 'size-6' } only %}
+        </a>
+      {% else %}
+        <span class="{{ disabled_classes }}" aria-hidden="true">
+          {% include 'components/icon.twig' with { name: 'caret-right', class: 'size-6' } only %}
+        </span>
+      {% endif %}
+    </li>
+  </ul>
+</nav>

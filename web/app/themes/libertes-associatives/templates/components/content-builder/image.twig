@@ -1,0 +1,13 @@
+{% if section.image %}
+  <figure>
+    <img
+      src="{{ section.image.url }}"
+      alt="{{ section.alt_text|default(section.image.alt) }}"
+      width="{{ section.image.width }}"
+      height="{{ section.image.height }}"
+      loading="lazy"
+      decoding="async"
+      class="{{ section.full_image ? 'mx-auto h-auto max-h-screen w-auto max-w-full' : 'aspect-video w-full object-cover md:aspect-auto md:h-134.5' }} rounded-xl"
+    >
+  </figure>
+{% endif %}

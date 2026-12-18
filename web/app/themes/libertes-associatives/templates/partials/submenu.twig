@@ -1,0 +1,63 @@
+{% set detailed = function('get_field', 'submenu_style', item.id) == 'detailed' %}
+{% set panel_classes = 'invisible absolute top-full z-30 mt-6.5 origin-top -translate-y-2 scale-y-95 overflow-hidden rounded border border-neutral-300 bg-neutral-100 opacity-0 shadow-[0_4px_16px_rgb(20_23_31/0.12)] transition-[opacity,translate,scale,visibility] duration-200 ease-out peer-aria-expanded:visible peer-aria-expanded:translate-y-0 peer-aria-expanded:scale-y-100 peer-aria-expanded:opacity-100 motion-reduce:transition-none' %}
+
+{% if detailed %}
+  {% set footer = function('get_field', 'submenu_footer', item.id) %}
+  {% set group = { resource_theme: 'theme', resource_type: 'type' }[(item.children|first).object] ?? null %}
+  {% set see_all_link = item.object == 'resource' and group ? item.link ~ '?par=' ~ group : item.link %}
+  <div id="{{ id }}" class="{{ panel_classes }} left-1/2 w-[540px] max-w-[calc(100vw-2.5rem)] -translate-x-1/2">
+    <div class="flex items-center justify-between gap-6 border-b border-neutral-300 px-6 py-5">
+      <p class="text-md font-semibold text-tint-600">{{ item.title }}</p>
+      {% include 'components/button.twig' with { label: 'Tout voir', hint: item.title, href: see_all_link, variant: 'ghost', class: 'shrink-0' } only %}
+    </div>
+    <ul class="grid gap-x-6 gap-y-3 p-4 sm:grid-cols-2">
+      {% for child in item.children %}
+        {% set term = child.type == 'taxonomy' ? child.master_object : null %}
+        {% set icon = term ? term.meta('icon') : null %}
+        {% set description = term ? term.meta('short_description') : child.description ?? null %}
+        <li>
+          <a href="{{ child.link }}"{% if child.current %} aria-current="page"{% endif %}
+             class="flex gap-3 rounded p-2 {{ description ? 'items-start' : 'items-center' }} hover:bg-background-default-hover focus-visible:outline-2 focus-visible:outline-main-300">
+            {% if icon %}
+              <span class="flex size-8 shrink-0 items-center justify-center rounded border border-neutral-300 text-main-300">
+                {% include 'components/icon.twig' with { name: icon, class: 'size-5' } only %}
+              </span>
+            {% endif %}
+            <span>
+              <span class="block text-sm font-semibold text-tint-600">{{ child.title }}</span>
+              {% if description %}
+                <span class="mt-1 block text-xs/4 text-tint-500">{{ description }}</span>
+              {% endif %}
+            </span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+    {% if footer.title ?? false or footer.link ?? false %}
+      <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 bg-background px-6 py-4">
+        <div>
+          {% if footer.title %}<p class="text-sm font-semibold text-tint-600">{{ footer.title }}</p>{% endif %}
+          {% if footer.text %}<p class="mt-1 text-xs text-tint-500">{{ footer.text }}</p>{% endif %}
+        </div>
+        {% if footer.link %}
+          {% include 'components/button.twig' with {
+            label: footer.link.title,
+            href: footer.link.url,
+            new_tab: footer.link.target == '_blank',
+            variant: 'outline',
+            class: 'shrink-0 bg-neutral-100',
+          } only %}
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+{% else %}
+  <ul id="{{ id }}" class="{{ panel_classes }} left-0 min-w-56 py-2">
+    {% for child in item.children %}
+      <li>
+        <a href="{{ child.link }}"{% if child.current %} aria-current="page"{% endif %}
+           class="block px-4 py-2 text-sm text-tint-600 hover:bg-background-default-hover focus-visible:bg-background-default-hover">{{ child.title }}</a>
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}

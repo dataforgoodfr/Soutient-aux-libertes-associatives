@@ -1,0 +1,28 @@
+{% set panel_id = 'filtre-' ~ name %}
+
+<div class="relative" data-dropdown data-submit-on-change>
+  <button type="button" aria-expanded="false" aria-controls="{{ panel_id }}"
+          class="peer group flex h-12 cursor-pointer items-center gap-2 rounded px-2 text-md text-tint-600 transition-colors hover:text-main-300 focus-visible:outline-2 focus-visible:outline-main-300 aria-expanded:text-main-300">
+    {% include 'components/icon.twig' with { name: icon, class: 'size-5 shrink-0' } only %}
+    {{ label }}
+    {% include 'components/icon.twig' with { name: 'caret-down', class: 'size-4 shrink-0 transition-transform duration-200 group-aria-expanded:rotate-180 motion-reduce:transition-none' } only %}
+  </button>
+  <fieldset id="{{ panel_id }}"
+            class="invisible absolute top-full left-0 z-20 mt-1 min-w-max origin-top -translate-y-2 scale-y-95 rounded-[14px] bg-neutral-100 px-5 py-4 opacity-0 shadow-[0_4px_16px_rgb(20_23_31/0.16)] transition-[opacity,translate,scale,visibility] duration-200 ease-out peer-aria-expanded:visible peer-aria-expanded:translate-y-0 peer-aria-expanded:scale-y-100 peer-aria-expanded:opacity-100 motion-reduce:transition-none">
+    <legend class="sr-only">{{ label }}</legend>
+    <ul class="flex flex-col gap-5">
+      {% for option in options %}
+        <li>
+          <label class="flex cursor-pointer items-center gap-3 text-md text-tint-500 hover:text-main-300">
+            <input type="checkbox" name="{{ name }}[]" value="{{ option.value }}"{% if option.value in selected %} checked{% endif %}
+                   class="size-5 shrink-0 cursor-pointer accent-main-300">
+            {% if option.level ?? false %}
+              {% include 'components/reading-level.twig' with { level: option.level } only %}
+            {% endif %}
+            {{ option.label }}
+          </label>
+        </li>
+      {% endfor %}
+    </ul>
+  </fieldset>
+</div>

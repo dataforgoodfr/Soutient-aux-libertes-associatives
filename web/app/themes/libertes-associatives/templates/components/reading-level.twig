@@ -1,0 +1,6 @@
+{% set filled = { low: 1, medium: 2, high: 3 }[level] ?? 0 %}
+<svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16" class="shrink-0">
+  {% for bar in 1..3 %}
+    <rect x="{{ (bar - 1) * 5 }}" y="{{ 12 - bar * 4 }}" width="4" height="{{ 4 + bar * 4 }}" rx="1" class="{{ bar <= filled ? 'fill-second-600' : 'fill-second-300' }}"/>
+  {% endfor %}
+</svg>

@@ -70,40 +70,53 @@ web/wp/                  Cœur WordPress (non versionné)
 
 Les commandes `lint`, `lint:twig` et `format:check` ont chacune une variante qui corrige : `lint:fix`, `lint:twig:fix`, `format`.
 
-Le CSS compilé (`assets/css/theme.css`) n'est pas versionné : il est produit par `npm run build:css`.
+Le CSS du thème (`assets/css/theme.css`) n'est pas versionné : il est compilé par `npm run build:css`, lancé automatiquement à chaque `ddev start` et lors du déploiement.
 
 ## Intégration continue
 
-Chaque pull request et chaque push sur `main` lancent `.github/workflows/ci.yml` :
+Chaque pull request lance `.github/workflows/ci.yml` :
 
 - `lint-php` : Pint et twig-cs-fixer ;
 - `lint-front` : Prettier et compilation du CSS ;
-- `test` : `composer validate` et Pest ;
-- `docker-build` : construction de l'image de production, sans publication.
+- `test` : `composer validate` et Pest.
 
-La CI n'a pas de licence ACF Pro : les deux derniers jobs retirent ACF avant `composer install` (`--build-arg WITHOUT_ACF=1` pour Docker). L'image de production se construit avec la licence : `docker build --secret id=composer_auth,src=auth.json .`.
+La CI n'a pas de licence ACF Pro : le job `test` retire ACF avant `composer install`.
 
 ## Déploiement
 
-`.github/workflows/deploy.yml` construit l'image avec la licence ACF Pro, la publie sur `ghcr.io/dataforgoodfr/soutient-aux-libertes-associatives` puis lance le déploiement Coolify :
+`.github/workflows/deploy.yml` relance la CI, construit le site avec la licence ACF Pro (`composer install --no-dev`, `npm run build:css`) puis l'envoie en rsync sur l'hébergement :
 
-| Déclencheur         | Environnement GitHub | Tags de l'image                       |
-| ------------------- | -------------------- | ------------------------------------- |
-| merge sur `main`    | `staging`            | `main`, `sha-<commit>`                |
-| tag `vX.Y.Z` poussé | `production`         | `production`, `X.Y.Z`, `sha-<commit>` |
+| Déclencheur         | Environnement GitHub |
+| ------------------- | -------------------- |
+| merge sur `main`    | `staging`            |
+| tag `vX.Y.Z` poussé | `production`         |
 
 Mise en production : `git tag v1.0.0 && git push origin v1.0.0`.
 
+Chaque déploiement crée une nouvelle version dans `releases/`, la relie à `shared/` puis bascule le lien `current` dessus. Les trois dernières versions sont gardées.
+
+```
+<DEPLOY_PATH>/
+├── current -> releases/20261218143000-abc1234
+├── releases/
+└── shared/
+    ├── .env
+    └── web/app/uploads/
+```
+
+### Configuration de l'hébergement
+
+- PHP 8.3, accès SSH par clé, rsync.
+- Racine du site : `<DEPLOY_PATH>/current/web`.
+- `shared/.env` écrit à la main sur le serveur, à partir de `.env.example` (`WP_ENV`, `WP_HOME`, `WP_SITEURL`, `DB_*`, clés de sécurité).
+- Dossier `shared/web/app/uploads/` créé à la main.
+
 ### Configuration GitHub (droits admin)
 
-- Environnements `staging` (déploiement limité à la branche `main`) et `production` (limité aux tags `v*`), chacun avec :
-  - secrets : `COMPOSER_AUTH` (contenu de `auth.json`), `COOLIFY_TOKEN` (jeton d'API Coolify avec la permission `deploy`) ;
-  - variables : `COOLIFY_URL` (ex. `https://coolify.example.org`), `COOLIFY_RESOURCE_UUID` (ressource Coolify de l'environnement).
+- Environnements `staging` (déploiement limité à la branche `main`) et `production` (limité aux tags `v*`), chacun avec les secrets :
+  - `COMPOSER_AUTH` : contenu de `auth.json` sur une ligne ;
+  - `SSH_PRIVATE_KEY` : clé privée dédiée au déploiement, sans phrase de passe ;
+  - `SSH_KNOWN_HOSTS` : sortie de `ssh-keyscan <hôte>` ;
+  - `SSH_HOST`, `SSH_USER` ;
+  - `DEPLOY_PATH` : chemin absolu sur le serveur, ex. `/home/<compte>/staging`.
 - Rulesets : pull request obligatoire sur `main`, création des tags `v*` réservée aux mainteneurs. Sans eux, toute personne ayant l'écriture peut lire la licence.
-- Le paquet GHCR doit rester privé : l'image contient ACF Pro.
-
-### Configuration Coolify
-
-- Une ressource « Docker Image » par environnement : image `ghcr.io/dataforgoodfr/soutient-aux-libertes-associatives`, tag `main` pour la staging, `production` pour la prod.
-- Accès au registre sur le serveur : `docker login ghcr.io` avec un jeton GitHub limité à `read:packages`.
-- Variables d'environnement Bedrock (`WP_ENV`, `WP_HOME`, `DB_*`, clés de sécurité) et volume persistant pour `/var/www/html/web/app/uploads`.
