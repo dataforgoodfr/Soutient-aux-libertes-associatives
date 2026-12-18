@@ -1,5 +1,5 @@
 {% if section.label and section.url %}
   <p class="text-center">
-    {% include 'components/button.twig' with { href: section.url, label: section.label } only %}
+    {{ include('components/button.twig', {href: section.url, label: section.label}, false) }}
   </p>
 {% endif %}

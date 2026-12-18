@@ -3,6 +3,6 @@
 {% block content %}
   <article class="container py-12">
     <h1 class="type-h1">{{ post.title }}</h1>
-    {% include 'components/content-builder.twig' with { sections: post.meta('page') } only %}
+    {{ include('components/content-builder.twig', {sections: post.meta('page')}, false) }}
   </article>
 {% endblock %}

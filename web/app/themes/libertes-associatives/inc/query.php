@@ -51,7 +51,7 @@ function resource_filters(string $taxonomy = 'resource_theme'): array
             'name'     => $name,
             'label'    => 'Filtres',
             'icon'     => 'filter',
-            'options'  => is_array($terms) ? array_map(fn (WP_Term $term) => [
+            'options'  => is_array($terms) ? array_map(fn(WP_Term $term) => [
                 'value' => $term->slug,
                 'label' => $term->name,
                 'icon'  => get_field('icon', $term) ?: null,
@@ -62,10 +62,10 @@ function resource_filters(string $taxonomy = 'resource_theme'): array
             'name'     => 'niveau',
             'label'    => 'Tags',
             'icon'     => 'pin',
-            'options'  => array_map(fn ($value, $label) => ['value' => $value, 'label' => $label, 'level' => $value], array_keys($levels), $levels),
+            'options'  => array_map(fn($value, $label) => ['value' => $value, 'label' => $label, 'level' => $value], array_keys($levels), $levels),
             'selected' => resource_filter_values(get_query_var('niveau')),
         ],
-    ], fn (array $filter) => $filter['options'] !== []));
+    ], fn(array $filter) => $filter['options'] !== []));
 }
 
 function resource_active_filters(array $filters): array

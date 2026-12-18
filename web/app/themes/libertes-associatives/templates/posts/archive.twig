@@ -6,10 +6,10 @@
     {% if posts|length %}
       <ul>
         {% for item in posts %}
-          {% include 'posts/card.twig' %}
+          {{ include('posts/card.twig') }}
         {% endfor %}
       </ul>
-      {% include 'partials/pagination.twig' with { pagination: posts.pagination } only %}
+      {{ include('partials/pagination.twig', {pagination: posts.pagination}, false) }}
     {% else %}
       <p>Aucun contenu pour le moment.</p>
     {% endif %}
