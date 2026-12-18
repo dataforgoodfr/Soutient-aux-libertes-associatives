@@ -13,47 +13,75 @@ permissions:
   contents: read
 
 jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
   deploy:
+    needs: ci
     runs-on: ubuntu-latest
     environment: ${{ github.ref_type == 'tag' && 'production' || 'staging' }}
-    permissions:
-      contents: read
-      packages: write
+    env:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
-      - run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
-      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
-      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - id: meta
-        uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5.10.0
-        with:
-          images: ${{ env.IMAGE }}
-          tags: |
-            type=ref,event=branch
-            type=sha
-            type=semver,pattern={{version}}
-            type=raw,value=production,enable=${{ github.ref_type == 'tag' }}
-      # The image contains ACF Pro: its build cache goes to the private registry, never to the Actions cache that fork pull requests can read.
-      - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
-        with:
-          context: .
-          push: true
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
-          secrets: |
-            composer_auth=${{ secrets.COMPOSER_AUTH }}
-          cache-from: type=registry,ref=${{ env.IMAGE }}:buildcache
-          cache-to: type=registry,ref=${{ env.IMAGE }}:buildcache,mode=max
-      - name: Déploiement Coolify
+          php-version: "8.3"
+          coverage: none
+
+      # No dependency cache: vendor/ contains ACF Pro and caches are readable from fork pull requests.
+      - name: Dépendances PHP
         env:
-          COOLIFY_URL: ${{ vars.COOLIFY_URL }}
-          COOLIFY_RESOURCE_UUID: ${{ vars.COOLIFY_RESOURCE_UUID }}
-          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+          COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
+        run: composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction --no-progress
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 24
+
+      - name: CSS
         run: |
-          curl --fail-with-body --silent --show-error \
-            --header "Authorization: Bearer $COOLIFY_TOKEN" \
-            "$COOLIFY_URL/api/v1/deploy?uuid=$COOLIFY_RESOURCE_UUID&force=false"
+          npm ci --no-audit --no-fund --ignore-scripts
+          npm run build:css
+
+      - name: Accès SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/deploy_key ~/.ssh/known_hosts
+          printf 'Host deploy\n  HostName %s\n  User %s\n  IdentityFile ~/.ssh/deploy_key\n  IdentitiesOnly yes\n' "$SSH_HOST" "$SSH_USER" > ~/.ssh/config
+
+      - name: Envoi
+        run: |
+          release="$(date -u +%Y%m%d%H%M%S)-${GITHUB_SHA::7}"
+          echo "RELEASE=$release" >> "$GITHUB_ENV"
+          ssh deploy "mkdir -p '$DEPLOY_PATH/releases/$release'"
+          rsync -az --delete \
+            --exclude 'web/app/uploads/' \
+            --exclude 'web/app/cache/' \
+            --exclude '.gitkeep' \
+            config vendor web wp-cli.yml \
+            "deploy:$DEPLOY_PATH/releases/$release/"
+
+      - name: Bascule
+        run: |
+          ssh deploy bash -s -- "$DEPLOY_PATH" "$RELEASE" <<'EOF'
+          set -euo pipefail
+          cd "$1"
+          release="releases/$2"
+          test -f shared/.env
+          mkdir -p shared/web/app/uploads
+          ln -sfn ../../shared/.env "$release/.env"
+          rm -rf "$release/web/app/uploads"
+          ln -sfn ../../../../shared/web/app/uploads "$release/web/app/uploads"
+          ln -sfn "$release" current.next
+          mv -Tf current.next current
+          ls -1d releases/*/ | sort | head -n -3 | xargs -r rm -rf
+          EOF
