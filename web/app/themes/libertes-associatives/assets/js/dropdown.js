@@ -1,26 +1,12 @@
+const focusKey = 'dropdown-focus';
+const focusAfterReload = sessionStorage.getItem(focusKey);
+sessionStorage.removeItem(focusKey);
+
 document.querySelectorAll('[data-dropdown]').forEach((dropdown) => {
   const button = dropdown.querySelector('[aria-expanded]');
-  const form = 'submitOnClose' in dropdown.dataset ? dropdown.closest('form') : null;
-  const checkedValues = () => [...dropdown.querySelectorAll('input:checked')].map((input) => input.value).join();
   const isOpen = () => button.getAttribute('aria-expanded') === 'true';
-  let valuesOnOpen = '';
-
-  const open = () => {
-    valuesOnOpen = checkedValues();
-    button.setAttribute('aria-expanded', 'true');
-  };
-
-  const close = () => {
-    if (!isOpen()) {
-      return;
-    }
-
-    button.setAttribute('aria-expanded', 'false');
-
-    if (form && checkedValues() !== valuesOnOpen) {
-      form.requestSubmit();
-    }
-  };
+  const open = () => button.setAttribute('aria-expanded', 'true');
+  const close = () => button.setAttribute('aria-expanded', 'false');
 
   button.addEventListener('click', () => (isOpen() ? close() : open()));
 
@@ -42,4 +28,22 @@ document.querySelectorAll('[data-dropdown]').forEach((dropdown) => {
       close();
     }
   });
+
+  if (!('submitOnChange' in dropdown.dataset)) {
+    return;
+  }
+
+  const inputs = [...dropdown.querySelectorAll('input')];
+
+  dropdown.addEventListener('change', (event) => {
+    sessionStorage.setItem(focusKey, `${event.target.name}=${event.target.value}`);
+    event.target.form.requestSubmit();
+  });
+
+  const input = inputs.find((input) => `${input.name}=${input.value}` === focusAfterReload);
+
+  if (input) {
+    open();
+    input.focus();
+  }
 });

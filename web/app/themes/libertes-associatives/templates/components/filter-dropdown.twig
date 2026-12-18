@@ -1,14 +1,10 @@
 {% set panel_id = 'filtre-' ~ name %}
-{% set count = selected|length %}
 
-<div class="relative" data-dropdown data-submit-on-close>
+<div class="relative" data-dropdown data-submit-on-change>
   <button type="button" aria-expanded="false" aria-controls="{{ panel_id }}"
-          class="peer group flex h-12 items-center gap-2 rounded px-2 text-md text-tint-600 transition-colors hover:text-main-300 focus-visible:outline-2 focus-visible:outline-main-300 aria-expanded:text-main-300">
+          class="peer group flex h-12 cursor-pointer items-center gap-2 rounded px-2 text-md text-tint-600 transition-colors hover:text-main-300 focus-visible:outline-2 focus-visible:outline-main-300 aria-expanded:text-main-300">
     {% include 'components/icon.twig' with { name: icon, class: 'size-5 shrink-0' } only %}
     {{ label }}
-    {% if count %}
-      <span class="flex size-5 items-center justify-center rounded-full bg-main-300 text-xs font-medium text-neutral-100">{{ count }}<span class="sr-only"> sélectionné{{ count > 1 ? 's' }}</span></span>
-    {% endif %}
     {% include 'components/icon.twig' with { name: 'caret-down', class: 'size-4 shrink-0 transition-transform duration-200 group-aria-expanded:rotate-180 motion-reduce:transition-none' } only %}
   </button>
   <fieldset id="{{ panel_id }}"

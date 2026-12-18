@@ -142,6 +142,10 @@
 }
 
 @layer base {
+  html {
+    @apply motion-safe:scroll-smooth;
+  }
+
   body {
     @apply text-md/normal text-text bg-background;
   }

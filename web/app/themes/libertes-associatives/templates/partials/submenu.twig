@@ -3,10 +3,12 @@
 
 {% if detailed %}
   {% set footer = function('get_field', 'submenu_footer', item.id) %}
+  {% set group = { resource_theme: 'theme', resource_type: 'type' }[(item.children|first).object] ?? null %}
+  {% set see_all_link = item.object == 'resource' and group ? item.link ~ '?par=' ~ group : item.link %}
   <div id="{{ id }}" class="{{ panel_classes }} left-1/2 w-[540px] max-w-[calc(100vw-2.5rem)] -translate-x-1/2">
     <div class="flex items-center justify-between gap-6 border-b border-neutral-300 px-6 py-5">
       <p class="text-md font-semibold text-tint-600">{{ item.title }}</p>
-      {% include 'components/button.twig' with { label: 'Tout voir', hint: item.title, href: item.link, variant: 'ghost', class: 'shrink-0' } only %}
+      {% include 'components/button.twig' with { label: 'Tout voir', hint: item.title, href: see_all_link, variant: 'ghost', class: 'shrink-0' } only %}
     </div>
     <ul class="grid gap-x-6 gap-y-3 p-4 sm:grid-cols-2">
       {% for child in item.children %}
