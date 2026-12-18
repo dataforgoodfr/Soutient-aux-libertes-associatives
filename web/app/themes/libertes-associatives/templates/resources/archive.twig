@@ -1,0 +1,51 @@
+{% extends 'index.twig' %}
+
+{% block content %}
+  <header class="bg-main-200">
+    <div class="container flex flex-col gap-8 pt-14 pb-10 md:pt-20 lg:flex-row lg:items-start">
+      {% if image ?? false %}
+        <img src="{{ image.src('large') }}" alt="" width="{{ image.width }}" height="{{ image.height }}"
+             class="h-auto max-h-[318px] w-[318px] max-w-full shrink-0 rounded-lg object-cover">
+      {% endif %}
+      <div class="min-w-0 grow">
+        <h1 class="flex items-center gap-2 type-h2 text-tint-600">
+          {% if icon ?? false %}{% include 'components/icon.twig' with { name: icon, class: 'size-9 shrink-0 text-main-300' } only %}{% endif %}
+          {{ title }}
+        </h1>
+        {% if description %}
+          <div class="mt-4 text-tint-500 {{ icon ?? false ? 'md:ml-11' }} [&_p+p]:mt-3">{{ description|wpautop }}</div>
+        {% endif %}
+      </div>
+      {% if type_links ?? false %}
+        <nav aria-label="Types de ressources de ce thème" class="shrink-0 lg:min-w-52">
+          <ul class="flex flex-col gap-4">
+            {% for type_link in type_links %}
+              {% set type_icon = type_link.term.meta('icon') %}
+              <li>
+                <a href="{{ type_link.link }}" class="flex items-center gap-2 rounded text-tint-600 transition-colors hover:text-main-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main-300">
+                  {% if type_icon %}{% include 'components/icon.twig' with { name: type_icon, class: 'size-5 shrink-0' } only %}{% endif %}
+                  {{ type_link.term.name }}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </nav>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="container mt-14 mb-20">
+    {% include 'resources/search-bar.twig' with { action: link, label: search_label, query: search_query, filters: filters ?? [], hidden_fields: hidden_fields ?? [] } only %}
+
+    {% set results_title = search_query ? 'Résultats pour « ' ~ search_query ~ ' »' : null %}
+    {% set empty_message = search_query ? 'Aucune ressource ne correspond à votre recherche.' : null %}
+
+    {% if groups is defined %}
+      {% include 'resources/grouped-list.twig' with { posts: posts, groups: groups, title: results_title, empty_message: empty_message, show_theme: show_theme ?? true } only %}
+    {% else %}
+      {% include 'resources/list.twig' with { posts: posts, title: results_title ?? list_title ?? null, empty_message: empty_message } only %}
+    {% endif %}
+  </div>
+{% endblock %}
+
+{% block support_block %}{% endblock %}

@@ -1,0 +1,13 @@
+{% set file_url = section.file.url ?? section.url %}
+{% if file_url %}
+  {% set filename = section.file.title ?? 'document PDF' %}
+  <div class="flex flex-col items-center gap-10">
+    <iframe src="{{ file_url }}" title="{{ filename }}" loading="lazy" class="aspect-3/4 w-full max-w-3xl bg-neutral-600 sm:aspect-10/7"></iframe>
+    {% include 'components/button.twig' with {
+      href: file_url,
+      label: 'Télécharger la ressource',
+      hint: section.file ? 'PDF, ' ~ function('size_format', section.file.filesize, 1) : 'PDF',
+      download: section.file ? true : false,
+    } only %}
+  </div>
+{% endif %}

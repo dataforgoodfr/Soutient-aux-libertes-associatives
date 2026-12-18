@@ -1,0 +1,41 @@
+{% set active_filters = function('resource_active_filters', filters) %}
+
+<form role="search" action="{{ action }}" method="get" class="flex flex-wrap items-center gap-x-6 gap-y-4 lg:grid lg:grid-cols-[1fr_minmax(0,546px)_auto_1fr]">
+  {% for field_name, field_value in hidden_fields ?? {} %}
+    <input type="hidden" name="{{ field_name }}" value="{{ field_value }}">
+  {% endfor %}
+  <div class="relative w-full lg:col-start-2">
+    <label for="resource-search" class="sr-only">{{ label }}</label>
+    {% include 'components/icon.twig' with { name: 'search', class: 'pointer-events-none absolute top-1/2 left-4 size-6 -translate-y-1/2 text-tint-400' } only %}
+    <input id="resource-search" type="search" name="recherche" value="{{ query }}" placeholder="{{ label }}"
+           class="h-12 w-full rounded border border-neutral-300 bg-neutral-100 pr-4 pl-13 text-tint-600 placeholder:text-tint-400 focus:border-main-300 focus:outline-2 focus:outline-offset-0 focus:outline-main-300">
+  </div>
+  {% if filters|length %}
+    <div class="flex items-center gap-6 lg:before:h-11 lg:before:w-0.5 lg:before:bg-tint-400">
+      {% for filter in filters %}
+        {% include 'components/filter-dropdown.twig' with filter only %}
+      {% endfor %}
+    </div>
+  {% endif %}
+  {% if query or active_filters %}
+    {% include 'components/button.twig' with { label: 'Effacer tout', href: action, variant: 'ghost', class: 'ml-auto lg:justify-self-end' } only %}
+  {% endif %}
+  {% if active_filters %}
+    <ul aria-label="Filtres actifs" class="flex w-full flex-wrap justify-center gap-4 lg:col-span-full">
+      {% for active in active_filters %}
+        <li>
+          <a href="{{ active.remove }}"
+             class="flex h-10 items-center gap-2 rounded px-3 text-md transition-colors focus-visible:outline-2 focus-visible:outline-main-300 {{ active.filter == 'niveau' ? 'bg-neutral-200 text-tint-400 hover:text-tint-600' : 'bg-main-200 text-tint-600 hover:text-main-400' }}">
+            {% if active.level ?? false %}
+              {% include 'components/reading-level.twig' with { level: active.level } only %}
+            {% elseif active.icon ?? false %}
+              {% include 'components/icon.twig' with { name: active.icon, class: 'size-5 shrink-0' } only %}
+            {% endif %}
+            <span class="sr-only">Retirer le filtre </span>{{ active.label }}
+            {% include 'components/icon.twig' with { name: 'cross', class: 'size-4 shrink-0' } only %}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</form>

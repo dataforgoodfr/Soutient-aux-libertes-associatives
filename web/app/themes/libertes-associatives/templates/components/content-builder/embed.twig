@@ -1,0 +1,11 @@
+{% if section.embed %}
+  {% if section.embed matches '/youtube|youtu\\.be|vimeo|dailymotion|peertube/i' %}
+    <div class="mx-auto w-full max-w-2xl overflow-hidden rounded-xl [&_iframe]:aspect-video [&_iframe]:h-auto [&_iframe]:w-full">
+      {{ section.embed }}
+    </div>
+  {% else %}
+    <div class="mx-auto w-full max-w-4xl [&_iframe]:w-full">
+      {{ section.embed }}
+    </div>
+  {% endif %}
+{% endif %}

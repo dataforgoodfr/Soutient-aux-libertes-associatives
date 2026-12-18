@@ -1,0 +1,8 @@
+<div>
+  {% if section.title %}
+    <h2 class="type-h5 mb-3">{{ section.title }}</h2>
+  {% endif %}
+  <div class="text-base text-tint-600 [&_a]:underline [&_a:hover]:text-main-300 [&_blockquote]:border-l-2 [&_blockquote]:border-tint-200 [&_blockquote]:pl-4 [&_em]:italic [&_h2]:type-h4 [&_h3]:type-h5 [&_li+li]:mt-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_strong]:font-bold [&_ul]:list-disc [&_ul]:pl-6 [&>*+*]:mt-6">
+    {{ section.content }}
+  </div>
+</div>

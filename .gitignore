@@ -3,6 +3,7 @@ web/app/plugins/*
 !web/app/plugins/.gitkeep
 # Ignore Composer-installed mu-plugin directories; single-file mu-plugins are tracked intentionally
 web/app/mu-plugins/*/
+!web/app/mu-plugins/libertes-associatives/
 web/app/themes/twentytwentyfive/
 web/app/upgrade
 web/app/uploads/*
@@ -43,3 +44,6 @@ web/app/languages/
 
 # twig-cs-fixer
 .twig-cs-fixer.cache
+
+# CSS compilé (npm run build:css)
+web/app/themes/libertes-associatives/assets/css/theme.css
